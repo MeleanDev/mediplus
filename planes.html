@@ -1,0 +1,1281 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Planes Médicos | Mediplus</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Nunito:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <style>
+      :root {
+        /* Paleta de Colores Extraída del Logo */
+        --m-blue: #00438a;
+        --m-blue-dark: #031b33;
+        --m-red: #e3000f;
+        --m-red-hover: #b3000c;
+        --text-dark: #2d3748;
+        --text-gray: #718096;
+        --bg-gray: #f7fafc;
+      }
+
+      body {
+        font-family: "Nunito", sans-serif;
+        color: var(--text-dark);
+        background-color: #ffffff;
+        overflow-x: hidden;
+      }
+
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6 {
+        font-family: "Montserrat", sans-serif;
+        font-weight: 700;
+        color: var(--m-blue-dark);
+      }
+
+      /* --- Navbar Dinámica --- */
+      .navbar-custom {
+        padding: 15px 0;
+        transition: all 0.4s ease-in-out;
+        background-color: transparent;
+      }
+      .navbar-custom.scrolled {
+        background-color: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        padding: 10px 0;
+      }
+      .navbar-brand img {
+        height: 55px;
+        transition: all 0.3s ease;
+      }
+      .nav-link {
+        font-family: "Montserrat", sans-serif;
+        font-weight: 600;
+        font-size: 0.9rem;
+        margin: 0 10px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        position: relative;
+        transition: color 0.3s ease;
+      }
+      .navbar-custom .nav-link {
+        color: #ffffff !important;
+      }
+      .navbar-custom.scrolled .nav-link {
+        color: var(--text-dark) !important;
+      }
+      .navbar-custom .nav-link:hover,
+      .navbar-custom.scrolled .nav-link:hover {
+        color: var(--m-red) !important;
+      }
+      .nav-link::after {
+        content: "";
+        position: absolute;
+        width: 0;
+        height: 2px;
+        bottom: 0;
+        left: 50%;
+        background-color: var(--m-red);
+        transition: all 0.3s ease;
+        transform: translateX(-50%);
+      }
+      .nav-link:hover::after,
+      .nav-link.active-page::after {
+        width: 100%;
+      }
+      .navbar-custom.scrolled .nav-link.active-page {
+        color: var(--m-red) !important;
+      }
+
+      .btn-glow {
+        background: var(--m-red);
+        color: white;
+        font-family: "Montserrat", sans-serif;
+        font-weight: 700;
+        padding: 15px 35px;
+        border-radius: 50px;
+        border: none;
+        font-size: 1.1rem;
+        box-shadow: 0 10px 20px rgba(227, 0, 15, 0.3);
+        transition: all 0.3s ease;
+        text-decoration: none;
+        display: inline-block;
+      }
+      .btn-glow:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 15px 25px rgba(227, 0, 15, 0.4);
+        background: var(--m-red-hover);
+        color: white;
+      }
+
+      /* --- Page Header --- */
+      .page-header {
+        position: relative;
+        height: 50vh;
+        min-height: 400px;
+        display: flex;
+        align-items: center;
+        background: url("https://images.unsplash.com/photo-1505751172876-fa1923c5c528?q=80&w=2000")
+          center/cover no-repeat;
+        margin-bottom: 80px;
+      }
+      .page-header::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(
+          135deg,
+          rgba(3, 27, 51, 0.95) 0%,
+          rgba(0, 67, 138, 0.8) 100%
+        );
+      }
+      .page-header-content {
+        position: relative;
+        z-index: 2;
+        color: white;
+        text-align: center;
+        width: 100%;
+        margin-top: 50px;
+      }
+      .page-title {
+        color: white;
+        font-size: clamp(2.5rem, 4vw, 3.5rem);
+        font-weight: 800;
+        margin-bottom: 15px;
+      }
+      .breadcrumb-custom {
+        display: flex;
+        justify-content: center;
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        font-size: 0.95rem;
+        font-weight: 600;
+      }
+      .breadcrumb-custom li {
+        color: rgba(255, 255, 255, 0.7);
+      }
+      .breadcrumb-custom li a {
+        color: white;
+        text-decoration: none;
+        transition: color 0.3s;
+      }
+      .breadcrumb-custom li a:hover {
+        color: var(--m-red);
+      }
+      .breadcrumb-custom li::after {
+        content: "\f105";
+        font-family: "Font Awesome 6 Free";
+        font-weight: 900;
+        margin: 0 10px;
+        color: rgba(255, 255, 255, 0.5);
+      }
+      .breadcrumb-custom li:last-child::after {
+        content: "";
+      }
+
+      /* --- Planes de Salud (Pricing Cards) --- */
+      .pricing-section {
+        padding: 40px 0 100px;
+        background-color: var(--bg-gray);
+      }
+      .section-header {
+        text-align: center;
+        margin-bottom: 60px;
+      }
+      .section-header h2 {
+        font-size: 2.5rem;
+        position: relative;
+        display: inline-block;
+        padding-bottom: 15px;
+      }
+      .section-header h2::after {
+        content: "";
+        position: absolute;
+        width: 80px;
+        height: 4px;
+        background: var(--m-red);
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        border-radius: 2px;
+      }
+
+      .pricing-card {
+        background: white;
+        border-radius: 20px;
+        padding: 40px 30px;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.05);
+        transition: all 0.4s ease;
+        position: relative;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        border: 1px solid rgba(0, 0, 0, 0.03);
+      }
+      .pricing-card:hover {
+        transform: translateY(-15px);
+        box-shadow: 0 30px 60px rgba(0, 67, 138, 0.15);
+        border-color: rgba(0, 67, 138, 0.1);
+      }
+      .pricing-card.premium {
+        background: var(--m-blue-dark);
+        color: white;
+        transform: scale(1.05);
+        z-index: 2;
+        box-shadow: 0 20px 50px rgba(0, 67, 138, 0.2);
+      }
+      .pricing-card.premium:hover {
+        transform: scale(1.05) translateY(-10px);
+      }
+      .premium-badge {
+        position: absolute;
+        top: -15px;
+        right: 30px;
+        background: var(--m-red);
+        color: white;
+        padding: 8px 20px;
+        border-radius: 20px;
+        font-weight: 700;
+        font-size: 0.85rem;
+        box-shadow: 0 5px 15px rgba(227, 0, 15, 0.4);
+      }
+
+      .plan-icon {
+        width: 70px;
+        height: 70px;
+        background: rgba(0, 67, 138, 0.05);
+        color: var(--m-blue);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2rem;
+        margin-bottom: 25px;
+        transition: all 0.3s;
+      }
+      .pricing-card.premium .plan-icon {
+        background: rgba(255, 255, 255, 0.1);
+        color: white;
+      }
+      .pricing-card:hover .plan-icon {
+        transform: rotateY(180deg);
+      }
+
+      .plan-name {
+        font-size: 1.5rem;
+        margin-bottom: 10px;
+        color: var(--m-blue-dark);
+      }
+      .pricing-card.premium .plan-name {
+        color: white;
+      }
+
+      .plan-coverage {
+        font-family: "Montserrat", sans-serif;
+        font-size: 2.2rem;
+        font-weight: 800;
+        margin-bottom: 5px;
+        color: var(--m-blue);
+      }
+      .pricing-card.premium .plan-coverage {
+        color: white;
+      }
+      .coverage-label {
+        font-size: 0.9rem;
+        color: var(--text-gray);
+        margin-bottom: 30px;
+        display: block;
+      }
+      .pricing-card.premium .coverage-label {
+        color: rgba(255, 255, 255, 0.7);
+      }
+
+      .plan-features {
+        list-style: none;
+        padding: 0;
+        margin: 0 0 30px 0;
+        flex-grow: 1;
+      }
+      .plan-features li {
+        margin-bottom: 15px;
+        position: relative;
+        padding-left: 30px;
+        font-size: 0.95rem;
+      }
+      .pricing-card.premium .plan-features li {
+        color: rgba(255, 255, 255, 0.9);
+      }
+      .plan-features li::before {
+        content: "\f00c";
+        font-family: "Font Awesome 6 Free";
+        font-weight: 900;
+        position: absolute;
+        left: 0;
+        top: 2px;
+        color: var(--m-red);
+      }
+
+      .btn-plan {
+        width: 100%;
+        padding: 12px;
+        border-radius: 50px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        transition: all 0.3s;
+        text-align: center;
+        text-decoration: none;
+        font-family: "Montserrat", sans-serif;
+      }
+      .btn-outline-plan {
+        background: transparent;
+        border: 2px solid var(--m-blue);
+        color: var(--m-blue);
+      }
+      .btn-outline-plan:hover {
+        background: var(--m-blue);
+        color: white;
+        box-shadow: 0 10px 20px rgba(0, 67, 138, 0.2);
+      }
+      .btn-premium {
+        background: var(--m-red);
+        border: 2px solid var(--m-red);
+        color: white;
+        box-shadow: 0 10px 20px rgba(227, 0, 15, 0.3);
+      }
+      .btn-premium:hover {
+        background: white;
+        color: var(--m-red);
+        border-color: white;
+      }
+
+      /* --- CTA Banner --- */
+      .cta-section {
+        padding: 80px 0;
+        background: linear-gradient(
+          135deg,
+          var(--m-blue-dark) 0%,
+          var(--m-blue) 100%
+        );
+        color: white;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+      }
+      .cta-section::before {
+        content: "\f479";
+        font-family: "Font Awesome 6 Free";
+        font-weight: 900;
+        position: absolute;
+        font-size: 20rem;
+        color: rgba(255, 255, 255, 0.03);
+        top: -50px;
+        right: -50px;
+        transform: rotate(-15deg);
+      }
+
+      /* --- Footer --- */
+      .site-footer {
+        background-color: var(--m-blue-dark);
+        color: #a0aec0;
+        padding: 80px 0 30px;
+        position: relative;
+        overflow: hidden;
+      }
+      .footer-animated-border {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 4px;
+        background: linear-gradient(
+          90deg,
+          var(--m-blue),
+          var(--m-red),
+          var(--m-blue)
+        );
+        background-size: 200% 100%;
+        animation: gradientMove 3s linear infinite;
+      }
+      @keyframes gradientMove {
+        0% {
+          background-position: 100% 0;
+        }
+        100% {
+          background-position: -100% 0;
+        }
+      }
+      .footer-logo-box {
+        background: white;
+        padding: 10px 15px;
+        border-radius: 10px;
+        display: inline-block;
+        margin-bottom: 20px;
+      }
+      .site-footer h4 {
+        color: white;
+        font-family: "Montserrat", sans-serif;
+        font-size: 1.2rem;
+        margin-bottom: 25px;
+        position: relative;
+        padding-bottom: 10px;
+      }
+      .site-footer h4::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 40px;
+        height: 2px;
+        background-color: var(--m-red);
+      }
+      .footer-links {
+        list-style: none;
+        padding: 0;
+      }
+      .footer-links li {
+        margin-bottom: 12px;
+      }
+      .footer-links a {
+        color: #a0aec0;
+        text-decoration: none;
+        transition: all 0.3s;
+        display: inline-block;
+      }
+      .footer-links a:hover {
+        color: var(--m-red);
+        transform: translateX(5px);
+      }
+      .social-icons {
+        display: flex;
+        gap: 15px;
+        margin-top: 20px;
+      }
+      .social-icon {
+        width: 45px;
+        height: 45px;
+        background: rgba(255, 255, 255, 0.05);
+        color: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.2rem;
+        text-decoration: none;
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+      .social-icon:hover {
+        color: white;
+        transform: translateY(-8px) scale(1.1);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+      }
+      .social-icon.fb:hover {
+        background: #1877f2;
+        border-color: #1877f2;
+      }
+      .social-icon.ig:hover {
+        background: #e1306c;
+        border-color: #e1306c;
+      }
+      .social-icon.tw:hover {
+        background: #1da1f2;
+        border-color: #1da1f2;
+      }
+      .footer-bottom {
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        margin-top: 50px;
+        padding-top: 20px;
+        text-align: center;
+        font-size: 0.9rem;
+      }
+
+      /* --- Botón WhatsApp Flotante --- */
+      .whatsapp-float {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        width: 65px;
+        height: 65px;
+        background-color: #25d366;
+        color: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 38px;
+        box-shadow: 0 10px 20px rgba(37, 211, 102, 0.3);
+        z-index: 1000;
+        text-decoration: none;
+        animation: pulse-wa 2s infinite;
+        transition: all 0.3s ease;
+      }
+      .whatsapp-float:hover {
+        background-color: #128c7e;
+        color: white;
+        transform: scale(1.1) rotate(10deg);
+      }
+      @keyframes pulse-wa {
+        0% {
+          box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.5);
+        }
+        70% {
+          box-shadow: 0 0 0 20px rgba(37, 211, 102, 0);
+        }
+        100% {
+          box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+        }
+      }
+
+      /* Responsive adjustments */
+      @media (max-width: 991px) {
+        .pricing-card.premium {
+          transform: none;
+          margin-top: 20px;
+          margin-bottom: 20px;
+        }
+        .pricing-card.premium:hover {
+          transform: translateY(-10px);
+        }
+        .navbar-collapse {
+          background-color: rgba(255, 255, 255, 0.98);
+          padding: 20px;
+          border-radius: 15px;
+          margin-top: 15px;
+          box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        .navbar-custom .nav-link {
+          color: var(--text-dark) !important;
+          margin: 10px 0;
+        }
+        .site-footer {
+          text-align: center;
+        }
+        .site-footer h4::after {
+          left: 50%;
+          transform: translateX(-50%);
+        }
+        .social-icons {
+          justify-content: center;
+        }
+        .footer-links li.d-flex {
+          justify-content: center;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg fixed-top navbar-custom" id="navbar">
+      <div class="container">
+        <a class="navbar-brand" href="index.html">
+          <img
+            src="logo.jpeg"
+            alt="Mediplus"
+            id="nav-logo"
+            style="border-radius: 5px; background: white; padding: 2px"
+          />
+        </a>
+
+        <button
+          class="navbar-toggler bg-white"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarContent"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse text-center" id="navbarContent">
+          <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+            <li class="nav-item">
+              <a class="nav-link text-white" href="index.html">Inicio</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link active-page text-white" href="planes.html"
+                >Planes Médicos</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link text-white" href="nosotros.html"
+                >Sobre Nosotros</a
+              >
+            </li>
+          </ul>
+          <div class="d-flex flex-column flex-lg-row mt-3 mt-lg-0">
+            <a
+              href="index.html#contacto"
+              class="btn-glow mb-2 mb-lg-0 text-center"
+              style="padding: 10px 25px; font-size: 0.9rem"
+              >Validación de Estado de Plan
+            </a>
+            <a
+              href="index.html#contacto"
+              class="btn-glow ms-lg-3 text-center"
+              style="padding: 10px 25px; font-size: 0.9rem"
+              >Pago en Línea
+            </a>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Header -->
+    <header class="page-header">
+      <div class="container page-header-content">
+        <h1 class="page-title">Planes Médicos</h1>
+        <ul class="breadcrumb-custom">
+          <li><a href="index.html">Inicio</a></li>
+          <li>Planes</li>
+        </ul>
+      </div>
+    </header>
+
+    <!-- Pricing Section -->
+    <section class="pricing-section" id="planes-familiares">
+      <div class="container">
+        <div class="section-header">
+          <h2>Planes Individuales y Familiares</h2>
+          <p class="text-muted fs-5 mt-3 max-w-700 mx-auto">
+            Nuestros planes principales, diseñados para ofrecerte cobertura
+            integral con beneficios que van más allá de una póliza de HCM
+            tradicional.
+          </p>
+        </div>
+
+        <!-- Features Familiares -->
+        <div class="row justify-content-center mb-5">
+          <div class="col-lg-10 text-center">
+            <div class="p-4 bg-white rounded-4 shadow-sm border">
+              <h4
+                class="mb-4 text-primary"
+                style="color: var(--m-blue) !important"
+              >
+                Beneficios Incluidos
+              </h4>
+              <div class="d-flex flex-wrap justify-content-center gap-3">
+                <span class="badge bg-light text-dark p-2 border"
+                  ><i
+                    class="fa-solid fa-check me-2"
+                    style="color: var(--m-red)"
+                  ></i
+                  >Consultas Médicas</span
+                >
+                <span class="badge bg-light text-dark p-2 border"
+                  ><i
+                    class="fa-solid fa-check me-2"
+                    style="color: var(--m-red)"
+                  ></i
+                  >Laboratorio</span
+                >
+                <span class="badge bg-light text-dark p-2 border"
+                  ><i
+                    class="fa-solid fa-check me-2"
+                    style="color: var(--m-red)"
+                  ></i
+                  >Estudios de Diagnóstico</span
+                >
+                <span class="badge bg-light text-dark p-2 border"
+                  ><i
+                    class="fa-solid fa-check me-2"
+                    style="color: var(--m-red)"
+                  ></i
+                  >Cirugías</span
+                >
+                <span class="badge bg-light text-dark p-2 border"
+                  ><i
+                    class="fa-solid fa-check me-2"
+                    style="color: var(--m-red)"
+                  ></i
+                  >Maternidad</span
+                >
+                <span class="badge bg-light text-dark p-2 border"
+                  ><i
+                    class="fa-solid fa-check me-2"
+                    style="color: var(--m-red)"
+                  ></i
+                  >Odontología</span
+                >
+                <span class="badge bg-light text-dark p-2 border"
+                  ><i
+                    class="fa-solid fa-check me-2"
+                    style="color: var(--m-red)"
+                  ></i
+                  >Orientación Médica Telefónica</span
+                >
+                <span class="badge bg-light text-dark p-2 border"
+                  ><i
+                    class="fa-solid fa-check me-2"
+                    style="color: var(--m-red)"
+                  ></i
+                  >Asistencia Médica Domiciliaria</span
+                >
+                <span class="badge bg-light text-dark p-2 border"
+                  ><i
+                    class="fa-solid fa-check me-2"
+                    style="color: var(--m-red)"
+                  ></i
+                  >Entrega de Medicamentos</span
+                >
+                <span class="badge bg-light text-dark p-2 border"
+                  ><i
+                    class="fa-solid fa-check me-2"
+                    style="color: var(--m-red)"
+                  ></i
+                  >Servicio Funerario</span
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row g-4 align-items-center justify-content-center mb-5">
+          <div class="col-md-6 col-lg-4">
+            <div class="pricing-card text-center py-4">
+              <h3 class="plan-name">PLAN ACACIA</h3>
+              <span class="coverage-label mb-2">Cobertura por Patología</span>
+              <div class="plan-coverage mb-3" style="font-size: 2rem">
+                Consultar
+              </div>
+              <a
+                href="index.html#contacto"
+                class="btn-plan btn-outline-plan w-auto px-4 mt-2"
+                >Más Información</a
+              >
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="pricing-card text-center py-4">
+              <h3 class="plan-name">PLAN CEIBA</h3>
+              <span class="coverage-label mb-2">Cobertura por Patología</span>
+              <div class="plan-coverage mb-3" style="font-size: 2rem">
+                Consultar
+              </div>
+              <a
+                href="index.html#contacto"
+                class="btn-plan btn-outline-plan w-auto px-4 mt-2"
+                >Más Información</a
+              >
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="pricing-card text-center py-4">
+              <h3 class="plan-name">PLAN ROBLE</h3>
+              <span class="coverage-label mb-2">Cobertura por Patología</span>
+              <div class="plan-coverage mb-3" style="font-size: 2rem">
+                Consultar
+              </div>
+              <a
+                href="index.html#contacto"
+                class="btn-plan btn-outline-plan w-auto px-4 mt-2"
+                >Más Información</a
+              >
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="pricing-card text-center py-4">
+              <h3 class="plan-name">PLAN APAMATE</h3>
+              <span class="coverage-label mb-2">Cobertura por Patología</span>
+              <div class="plan-coverage mb-3" style="font-size: 2rem">
+                Consultar
+              </div>
+              <a
+                href="index.html#contacto"
+                class="btn-plan btn-outline-plan w-auto px-4 mt-2"
+                >Más Información</a
+              >
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="pricing-card text-center py-4 premium">
+              <div class="premium-badge">Recomendado</div>
+              <h3 class="plan-name">PLAN ARAGUANEY</h3>
+              <span class="coverage-label mb-2 text-white-50"
+                >Cobertura por Patología</span
+              >
+              <div
+                class="plan-coverage mb-3 text-white"
+                style="font-size: 2rem"
+              >
+                Consultar
+              </div>
+              <a
+                href="index.html#contacto"
+                class="btn-plan btn-premium w-auto px-4 mt-2"
+                >Más Información</a
+              >
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="pricing-card text-center py-4">
+              <h3 class="plan-name">PLAN ORQUÍDEA</h3>
+              <span class="coverage-label mb-2">Cobertura por Patología</span>
+              <div class="plan-coverage mb-3" style="font-size: 2rem">
+                Consultar
+              </div>
+              <a
+                href="index.html#contacto"
+                class="btn-plan btn-outline-plan w-auto px-4 mt-2"
+                >Más Información</a
+              >
+            </div>
+          </div>
+        </div>
+
+        <hr class="my-5" />
+
+        <!-- Plan Otoñal -->
+        <div class="section-header mt-5" id="plan-otonal">
+          <h2>Plan Otoñal (Adulto Mayor)</h2>
+          <p class="text-muted fs-5 mt-3 max-w-700 mx-auto">
+            Afilia a tus adultos mayores
+            <strong class="text-dark">sin inicial alguna</strong>. Exclusivo
+            para edades de afiliación entre 70 a 85 años.
+          </p>
+        </div>
+
+        <div class="row g-4 mb-5">
+          <div class="col-lg-5">
+            <div class="p-4 bg-white rounded-4 shadow-sm border h-100">
+              <h4 class="mb-4 text-center" style="color: var(--m-blue)">
+                Beneficios Exclusivos
+              </h4>
+              <ul class="plan-features">
+                <li>Consultas Ilimitadas</li>
+                <li>Servicio de Emergencia las 24 hrs</li>
+                <li>Teleconsultas</li>
+                <li>Atención Domiciliaria</li>
+                <li>Odontología</li>
+                <li>Exámenes de diagnóstico</li>
+                <li>Exámenes de laboratorio</li>
+                <li>Ecogramas y RX</li>
+                <li>Cirugías electivas</li>
+                <li>Hospitalización</li>
+              </ul>
+            </div>
+          </div>
+          <div class="col-lg-7">
+            <div class="row g-4">
+              <div class="col-md-12">
+                <div
+                  class="pricing-card d-flex flex-column flex-md-row align-items-center justify-content-between p-4 h-auto"
+                >
+                  <div class="text-center text-md-start mb-3 mb-md-0">
+                    <h3 class="plan-name mb-0">PLAN OTOÑAL I</h3>
+                    <span class="coverage-label mb-0"
+                      >Cobertura por Patología</span
+                    >
+                  </div>
+                  <div
+                    class="plan-coverage mb-0 px-4 py-2 rounded-pill text-white"
+                    style="background-color: var(--m-blue); font-size: 1.5rem"
+                  >
+                    Consultar
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-12">
+                <div
+                  class="pricing-card premium d-flex flex-column flex-md-row align-items-center justify-content-between p-4 h-auto"
+                  style="transform: scale(1.02)"
+                >
+                  <div class="text-center text-md-start mb-3 mb-md-0">
+                    <h3 class="plan-name mb-0 text-white">PLAN OTOÑAL II</h3>
+                    <span class="coverage-label mb-0 text-white-50"
+                      >Cobertura por Patología</span
+                    >
+                  </div>
+                  <div
+                    class="plan-coverage mb-0 px-4 py-2 rounded-pill text-white"
+                    style="background-color: var(--m-red); font-size: 1.5rem"
+                  >
+                    Consultar
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-12">
+                <div
+                  class="pricing-card d-flex flex-column flex-md-row align-items-center justify-content-between p-4 h-auto"
+                >
+                  <div class="text-center text-md-start mb-3 mb-md-0">
+                    <h3 class="plan-name mb-0">PLAN OTOÑAL III</h3>
+                    <span class="coverage-label mb-0"
+                      >Cobertura por Patología</span
+                    >
+                  </div>
+                  <div
+                    class="plan-coverage mb-0 px-4 py-2 rounded-pill text-white"
+                    style="background-color: var(--m-blue); font-size: 1.5rem"
+                  >
+                    Consultar
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <hr class="my-5" />
+
+        <!-- Planes Especiales: Maternidad y Corporativo -->
+        <div class="row g-5 mt-3" id="planes-especiales">
+          <!-- Maternidad -->
+          <div class="col-lg-6">
+            <div
+              class="pricing-card p-0 overflow-hidden h-100 shadow-lg"
+              style="border: none"
+            >
+              <div
+                class="text-white p-5 text-center"
+                style="background-color: var(--m-blue-dark) !important"
+              >
+                <h2 class="text-white mb-0" style="font-size: 2.2rem">
+                  PLAN DE MATERNIDAD
+                </h2>
+                <div class="mt-3">
+                  <span
+                    class="fw-bold"
+                    style="
+                      background: var(--m-red);
+                      display: inline-block;
+                      padding: 8px 30px;
+                      border-radius: 30px;
+                      font-size: 1.5rem;
+                      letter-spacing: 2px;
+                    "
+                    >POMARROSA</span
+                  >
+                </div>
+              </div>
+              <div class="p-4 p-md-5 bg-white">
+                <h4
+                  class="text-center mb-4"
+                  style="
+                    color: var(--m-blue);
+                    letter-spacing: 4px;
+                    font-weight: 400;
+                  "
+                >
+                  BENEFICIOS
+                </h4>
+                <ul class="plan-features">
+                  <li><strong>Consultas prenatales</strong></li>
+                  <li>
+                    <strong>Exámenes de laboratorios</strong> <br /><small
+                      class="text-muted"
+                      >(indicados por nuestros especialistas)</small
+                    >
+                  </li>
+                  <li><strong>Ecogramas obstétricos básicos</strong></li>
+                  <li><strong>Rutina Pre-Operatoria</strong></li>
+                  <li><strong>Valoración Pre-Anestesia</strong></li>
+                  <li><strong>Valoración Cardiovascular</strong></li>
+                  <li>
+                    <strong>Honorarios Médicos</strong> <br /><small
+                      class="text-muted"
+                      >Cirujanos, ayudante pediatra, anestesiólogo.</small
+                    >
+                  </li>
+                  <li><strong>Atención de Cesárea o parto</strong></li>
+                  <li><strong>Kit básico de cesárea</strong></li>
+                  <li><strong>Habitación 24 horas</strong></li>
+                  <li><strong>Servicio de Nutrición</strong></li>
+                  <li><strong>Atención recién nacido sano</strong></li>
+                </ul>
+                <div class="text-center mt-4 pt-3 border-top">
+                  <p class="text-muted small mb-2">
+                    *Ciertas condiciones aplican
+                  </p>
+                  <a
+                    href="index.html#contacto"
+                    class="btn-plan btn-premium d-inline-block px-5"
+                    >Más Información</a
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Corporativo -->
+          <div class="col-lg-6">
+            <div
+              class="pricing-card p-0 overflow-hidden h-100 shadow-lg"
+              style="border: none"
+            >
+              <div
+                class="text-white p-5 text-center"
+                style="background-color: var(--m-blue) !important"
+              >
+                <h2 class="text-white mb-0" style="font-size: 2.2rem">
+                  PLAN SAMÁN
+                </h2>
+                <div class="mt-3">
+                  <span
+                    class="fw-bold"
+                    style="
+                      background: var(--m-red);
+                      display: inline-block;
+                      padding: 8px 30px;
+                      border-radius: 30px;
+                      font-size: 1.5rem;
+                      letter-spacing: 2px;
+                    "
+                    >CORPORATIVO</span
+                  >
+                </div>
+              </div>
+              <div class="p-4 p-md-5 bg-white d-flex flex-column">
+                <h4
+                  class="text-center mb-3"
+                  style="
+                    color: var(--m-blue-dark);
+                    letter-spacing: 4px;
+                    font-weight: 400;
+                  "
+                >
+                  BENEFICIOS
+                </h4>
+
+                <div class="text-center mb-4 pb-2 border-bottom">
+                  <h5
+                    class="fw-bold m-0"
+                    style="color: var(--m-blue); font-size: 1.2rem"
+                  >
+                    Cobertura a la medida
+                  </h5>
+                </div>
+
+                <ul
+                  class="plan-features flex-grow-1"
+                  style="column-count: 2; column-gap: 20px; font-size: 0.9rem"
+                >
+                  <li style="page-break-inside: avoid">
+                    Consulta de medicina general
+                  </li>
+                  <li style="page-break-inside: avoid">
+                    Consulta de medicina interna
+                  </li>
+                  <li style="page-break-inside: avoid">
+                    Consulta médicas especiales
+                  </li>
+                  <li style="page-break-inside: avoid">
+                    Exámenes de laboratorio simple y especiales
+                  </li>
+                  <li style="page-break-inside: avoid">Odontología</li>
+                  <li style="page-break-inside: avoid">Ecografía y Rayos X</li>
+                  <li style="page-break-inside: avoid">
+                    Ecogramas especializados
+                  </li>
+                  <li style="page-break-inside: avoid">Electrocardiograma</li>
+                  <li style="page-break-inside: avoid">Mapa</li>
+                  <li style="page-break-inside: avoid">Ecocardiograma</li>
+                  <li style="page-break-inside: avoid">Mamografías</li>
+                  <li style="page-break-inside: avoid">Electromiografía</li>
+                  <li style="page-break-inside: avoid">Gastroscopia</li>
+                  <li style="page-break-inside: avoid">Mastología</li>
+                  <li style="page-break-inside: avoid">Cirugía electiva</li>
+                  <li style="page-break-inside: avoid">
+                    Cirugía de emergencia
+                  </li>
+                  <li style="page-break-inside: avoid">Emergencia</li>
+                  <li style="page-break-inside: avoid">Hospitalización</li>
+                </ul>
+
+                <div class="text-center mt-4 pt-3 border-top">
+                  <p class="text-muted small mb-2">
+                    *Ciertas condiciones aplican
+                  </p>
+                  <a
+                    href="index.html#contacto"
+                    class="btn-plan btn-outline-plan d-inline-block px-5"
+                    >Más Información</a
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+      <div class="container position-relative z-2">
+        <h2 class="text-white display-5 fw-bold mb-4">
+          ¿Dudas sobre cuál es el mejor plan para ti?
+        </h2>
+        <p class="fs-4 text-white-50 mb-5 max-w-700 mx-auto">
+          Nuestros asesores están listos para ayudarte a evaluar tus necesidades
+          y armar la cobertura perfecta para tu familia o empresa.
+        </p>
+        <a
+          href="https://wa.me/58000000000"
+          class="btn-glow bg-white text-dark"
+          style="box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2)"
+          ><i
+            class="fa-brands fa-whatsapp text-success me-2 fs-4 align-middle"
+          ></i>
+          Asesoría por WhatsApp</a
+        >
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="footer-animated-border"></div>
+      <div class="container">
+        <div class="row g-5">
+          <div class="col-lg-4 col-md-6">
+            <div class="footer-logo-box">
+              <img src="logo.jpeg" alt="Mediplus Logo" height="40" />
+            </div>
+            <p class="mb-4">
+              Somos líderes en medicina prepagada, dedicados a salvaguardar tu
+              patrimonio y la salud de tu familia mediante una red clínica de
+              excelencia y procesos ágiles.
+            </p>
+            <p class="mb-0 text-white">
+              <i class="fa-solid fa-shield-halved text-danger me-2"></i> RIF:
+              J-30300973-5
+            </p>
+          </div>
+          <div class="col-lg-2 col-md-6">
+            <h4>Navegación</h4>
+            <ul class="footer-links">
+              <li>
+                <a href="index.html"
+                  ><i class="fa-solid fa-angle-right me-2 text-danger"></i>
+                  Inicio</a
+                >
+              </li>
+              <li>
+                <a href="planes.html"
+                  ><i class="fa-solid fa-angle-right me-2 text-danger"></i>
+                  Planes de Salud</a
+                >
+              </li>
+              <li>
+                <a href="nosotros.html"
+                  ><i class="fa-solid fa-angle-right me-2 text-danger"></i>
+                  Conócenos</a
+                >
+              </li>
+              <li>
+                <a href="index.html#contacto"
+                  ><i class="fa-solid fa-angle-right me-2 text-danger"></i>
+                  Contacto</a
+                >
+              </li>
+            </ul>
+          </div>
+          <div class="col-lg-3 col-md-6">
+            <h4>Contáctanos</h4>
+            <ul class="footer-links">
+              <li class="d-flex align-items-center text-white mb-3">
+                <div
+                  class="bg-danger rounded-circle p-2 me-3 d-flex align-items-center justify-content-center"
+                  style="width: 35px; height: 35px"
+                >
+                  <i class="fa-solid fa-phone"></i>
+                </div>
+                0800-MEDIPLUS
+              </li>
+              <li class="d-flex align-items-center text-white mb-3">
+                <div
+                  class="bg-danger rounded-circle p-2 me-3 d-flex align-items-center justify-content-center"
+                  style="width: 35px; height: 35px"
+                >
+                  <i class="fa-solid fa-envelope"></i>
+                </div>
+                info@mediplus.com.ve
+              </li>
+              <li class="d-flex align-items-center text-white">
+                <div
+                  class="bg-danger rounded-circle p-2 me-3 d-flex align-items-center justify-content-center"
+                  style="width: 35px; height: 35px"
+                >
+                  <i class="fa-solid fa-location-dot"></i>
+                </div>
+                Sede Corporativa, Zulia.
+              </li>
+            </ul>
+          </div>
+          <div class="col-lg-3 col-md-6">
+            <h4>Síguenos</h4>
+            <p>
+              Únete a nuestra comunidad para recibir tips de salud y novedades.
+            </p>
+            <div class="social-icons">
+              <a href="#" class="social-icon fb"
+                ><i class="fa-brands fa-facebook-f"></i
+              ></a>
+              <a
+                href="https://www.instagram.com/mediplusve/?hl=es"
+                target="_blank"
+                class="social-icon ig"
+                ><i class="fa-brands fa-instagram"></i
+              ></a>
+              <a href="#" class="social-icon tw"
+                ><i class="fa-brands fa-twitter"></i
+              ></a>
+            </div>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p class="mb-0">
+            © 2026 Mediplus Medicina Prepagada. Diseñado para la Excelencia.
+            Todos los derechos reservados.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- WhatsApp Float -->
+    <a
+      href="https://wa.me/58000000000?text=Hola,%20quisiera%20más%20información%20sobre%20los%20planes%20de%20Mediplus."
+      class="whatsapp-float"
+      target="_blank"
+    >
+      <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- Scripts -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      $(document).ready(function () {
+        // Efecto de Navbar
+        $(window).scroll(function () {
+          if ($(this).scrollTop() > 50) {
+            $(".navbar-custom").addClass("scrolled");
+          } else {
+            $(".navbar-custom").removeClass("scrolled");
+          }
+        });
+      });
+    </script>
+  </body>
+</html>

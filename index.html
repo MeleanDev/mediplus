@@ -1,0 +1,1760 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mediplus | Excelencia en Salud</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Nunito:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Bootstrap 5 CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <!-- FontAwesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <style>
+      :root {
+        /* Paleta de Colores Extraída del Logo */
+        --m-blue: #00438a;
+        --m-blue-dark: #031b33;
+        --m-red: #e3000f;
+        --m-red-hover: #b3000c;
+        --text-dark: #2d3748;
+        --text-gray: #718096;
+        --bg-gray: #f7fafc;
+      }
+
+      body {
+        font-family: "Nunito", sans-serif;
+        color: var(--text-dark);
+        background-color: #ffffff;
+        overflow-x: hidden;
+      }
+
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6 {
+        font-family: "Montserrat", sans-serif;
+        font-weight: 700;
+        color: var(--m-blue-dark);
+      }
+
+      /* --- Navbar Dinámica --- */
+      .navbar-custom {
+        padding: 15px 0;
+        transition: all 0.4s ease-in-out;
+        background-color: transparent;
+      }
+      .navbar-custom.scrolled {
+        background-color: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        padding: 10px 0;
+      }
+      .navbar-brand img {
+        height: 55px;
+        transition: all 0.3s ease;
+      }
+
+      /* Estilos de los enlaces del Menú */
+      .nav-link {
+        font-family: "Montserrat", sans-serif;
+        font-weight: 600;
+        font-size: 0.9rem;
+        margin: 0 10px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        position: relative;
+        transition: color 0.3s ease;
+      }
+
+      /* Estado inicial (Hero oscuro) -> Letras Blancas */
+      .navbar-custom .nav-link {
+        color: #ffffff !important;
+      }
+
+      /* Estado al hacer scroll (Menú blanco) -> Letras Oscuras */
+      .navbar-custom.scrolled .nav-link {
+        color: var(--text-dark) !important;
+      }
+
+      /* Hover -> Color Rojo en ambos estados */
+      .navbar-custom .nav-link:hover,
+      .navbar-custom.scrolled .nav-link:hover {
+        color: var(--m-red) !important;
+      }
+
+      /* Efecto subrayado en el menú */
+      .nav-link::after {
+        content: "";
+        position: absolute;
+        width: 0;
+        height: 2px;
+        bottom: 0;
+        left: 50%;
+        background-color: var(--m-red);
+        transition: all 0.3s ease;
+        transform: translateX(-50%);
+      }
+      .nav-link:hover::after {
+        width: 100%;
+      }
+
+      /* --- Hero Section Impactante --- */
+      .hero {
+        position: relative;
+        height: 100vh;
+        min-height: 700px;
+        display: flex;
+        align-items: center;
+        background: url("https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?q=80&w=2053")
+          center/cover no-repeat;
+      }
+      .hero::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(
+          135deg,
+          rgba(3, 27, 51, 0.9) 0%,
+          rgba(0, 67, 138, 0.7) 100%
+        );
+      }
+      .hero-content {
+        position: relative;
+        z-index: 2;
+        color: white;
+      }
+      .hero-title {
+        color: white;
+        font-size: clamp(2.5rem, 5vw, 4.5rem);
+        font-weight: 800;
+        line-height: 1.1;
+        margin-bottom: 20px;
+        text-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+      }
+      .hero-title span {
+        color: var(--m-red);
+      }
+      .btn-glow {
+        background: var(--m-red);
+        color: white;
+        font-family: "Montserrat", sans-serif;
+        font-weight: 700;
+        padding: 15px 35px;
+        border-radius: 50px;
+        border: none;
+        font-size: 1.1rem;
+        box-shadow: 0 10px 20px rgba(227, 0, 15, 0.3);
+        transition: all 0.3s ease;
+        text-decoration: none;
+        display: inline-block;
+      }
+      .btn-glow:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 15px 25px rgba(227, 0, 15, 0.4);
+        background: var(--m-red-hover);
+        color: white;
+      }
+
+      /* --- Títulos de Sección Globales --- */
+      .section-title {
+        text-align: center;
+        margin-bottom: 60px;
+      }
+      .section-title h2 {
+        font-size: 2.5rem;
+        position: relative;
+        display: inline-block;
+        padding-bottom: 15px;
+      }
+      .section-title h2::after {
+        content: "";
+        position: absolute;
+        width: 80px;
+        height: 4px;
+        background: var(--m-red);
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        border-radius: 2px;
+      }
+
+      /* --- Sección Estadísticas Flotantes --- */
+      .stats-section {
+        position: relative;
+        z-index: 10;
+        margin-top: -70px;
+        padding-bottom: 60px;
+      }
+      .stats-box {
+        background: white;
+        border-radius: 20px;
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
+        padding: 40px 20px;
+        border-top: 4px solid var(--m-red);
+      }
+      .stat-item i {
+        font-size: 2.5rem;
+        color: var(--m-blue);
+        margin-bottom: 15px;
+      }
+      .stat-number {
+        font-size: 2.5rem;
+        font-weight: 800;
+        color: var(--m-blue-dark);
+        margin-bottom: 5px;
+        font-family: "Montserrat", sans-serif;
+      }
+      .stat-text {
+        color: var(--text-gray);
+        font-weight: 600;
+        text-transform: uppercase;
+        font-size: 0.85rem;
+        letter-spacing: 1px;
+      }
+
+      /* --- NUEVO: ¿Por qué elegirnos? --- */
+      .why-us-section {
+        padding: 100px 0;
+        background-color: #f8fafc;
+        overflow: hidden;
+      }
+      .why-us-image-wrapper {
+        position: relative;
+        border-radius: 20px;
+        z-index: 1;
+      }
+      .why-us-img {
+        width: 100%;
+        object-fit: cover;
+        border-radius: 20px;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1);
+      }
+      .experience-badge {
+        position: absolute;
+        bottom: -30px;
+        right: -30px;
+        background: linear-gradient(135deg, var(--m-blue), #002244);
+        padding: 20px 35px;
+        border-radius: 16px;
+        box-shadow: 0 15px 30px rgba(0, 67, 138, 0.3);
+        text-align: center;
+        z-index: 2;
+        border: 4px solid white;
+      }
+      .why-us-features .feature-item-premium {
+        padding: 25px 20px;
+        border-radius: 16px;
+        transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        background: transparent;
+        border: 1px solid transparent;
+      }
+      .why-us-features .feature-item-premium:hover {
+        background: white;
+        border-color: rgba(0, 0, 0, 0.05);
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.06);
+        transform: translateY(-5px);
+      }
+      .feature-icon-wrapper {
+        width: 65px;
+        height: 65px;
+        min-width: 65px;
+        background: rgba(0, 67, 138, 0.06);
+        color: var(--m-blue);
+        border-radius: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.6rem;
+        transition: all 0.4s ease;
+      }
+      .feature-item-premium:hover .feature-icon-wrapper {
+        background: var(--m-blue);
+        color: white;
+        box-shadow: 0 10px 20px rgba(0, 67, 138, 0.25);
+        transform: scale(1.05) rotate(-5deg);
+      }
+
+      /* --- Slider de Testimonios --- */
+      .testimonials-section {
+        padding: 80px 0;
+        background-color: var(--bg-gray);
+      }
+      .testimonial-card {
+        background: white;
+        border-radius: 20px;
+        padding: 40px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+        margin: 20px 10px;
+        position: relative;
+        border: 1px solid rgba(0, 0, 0, 0.03);
+      }
+      .quote-icon {
+        position: absolute;
+        top: 30px;
+        right: 30px;
+        font-size: 3rem;
+        color: rgba(0, 67, 138, 0.05);
+      }
+      .testimonial-text {
+        font-size: 1.1rem;
+        font-style: italic;
+        color: var(--text-dark);
+        margin-bottom: 25px;
+        position: relative;
+        z-index: 2;
+      }
+      .testimonial-author {
+        display: flex;
+        align-items: center;
+      }
+      .author-avatar {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        object-fit: cover;
+        margin-right: 15px;
+        border: 2px solid var(--m-blue);
+      }
+      .author-info h5 {
+        font-size: 1rem;
+        margin-bottom: 0;
+        color: var(--m-blue-dark);
+      }
+      .author-info p {
+        font-size: 0.85rem;
+        color: var(--text-gray);
+        margin-bottom: 0;
+      }
+      .stars {
+        color: #ffd700;
+        font-size: 0.9rem;
+        margin-bottom: 15px;
+      }
+      .carousel-indicators [data-bs-target] {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background-color: var(--m-blue);
+        opacity: 0.3;
+      }
+      .carousel-indicators .active {
+        opacity: 1;
+        background-color: var(--m-red);
+      }
+      .carousel-control-prev,
+      .carousel-control-next {
+        width: 5%;
+      }
+      .carousel-control-prev-icon,
+      .carousel-control-next-icon {
+        background-color: var(--m-blue-dark);
+        border-radius: 50%;
+        padding: 20px;
+        background-size: 50%;
+      }
+
+      /* --- Sección Preguntas Frecuentes (FAQ) --- */
+      .faq-section {
+        padding: 100px 0;
+        background-color: #ffffff;
+      }
+      .accordion-item {
+        border: none;
+        border-radius: 15px !important;
+        margin-bottom: 15px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+        border: 1px solid #e2e8f0;
+        overflow: hidden;
+      }
+      .accordion-button {
+        font-family: "Montserrat", sans-serif;
+        font-weight: 600;
+        font-size: 1.05rem;
+        color: var(--m-blue-dark);
+        padding: 20px 25px;
+        background-color: #ffffff;
+        box-shadow: none !important;
+      }
+      .accordion-button:not(.collapsed) {
+        color: var(--m-red);
+        background-color: #ffffff;
+      }
+      .accordion-button::after {
+        background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%2300438a'%3e%3cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3e%3c/svg%3e");
+      }
+      .accordion-button:not(.collapsed)::after {
+        background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23e3000f'%3e%3cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3e%3c/svg%3e");
+      }
+      .accordion-body {
+        color: var(--text-gray);
+        font-size: 1rem;
+        line-height: 1.7;
+        padding: 0 25px 25px 25px;
+        background-color: #ffffff;
+      }
+
+      /* --- Sección Contacto + Mapa Premium --- */
+      .contact-map-section {
+        padding: 100px 0;
+        background-color: var(--bg-gray);
+        position: relative;
+      }
+      .form-card {
+        background: white;
+        padding: 40px;
+        border-radius: 20px;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+        height: 100%;
+        border-top: 5px solid var(--m-blue);
+      }
+      .form-floating > .form-control {
+        border-radius: 10px;
+        border: 1px solid #cbd5e0;
+        transition: all 0.3s;
+      }
+      .form-floating > .form-control:focus {
+        border-color: var(--m-blue);
+        box-shadow: 0 0 0 4px rgba(0, 67, 138, 0.1);
+      }
+      .btn-submit {
+        background: var(--m-blue);
+        color: white;
+        font-family: "Montserrat", sans-serif;
+        font-weight: 700;
+        padding: 15px;
+        border-radius: 10px;
+        width: 100%;
+        border: none;
+        transition: all 0.3s ease;
+      }
+      .btn-submit:hover {
+        background: var(--m-blue-dark);
+        transform: translateY(-2px);
+        box-shadow: 0 10px 20px rgba(0, 67, 138, 0.2);
+      }
+      .map-card {
+        height: 100%;
+        min-height: 450px;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+        position: relative;
+      }
+      .map-card iframe {
+        width: 100%;
+        height: 100%;
+        border: none;
+      }
+
+      /* --- Footer Animado y Único --- */
+      .site-footer {
+        background-color: var(--m-blue-dark);
+        color: #a0aec0;
+        padding: 80px 0 30px;
+        position: relative;
+        overflow: hidden;
+      }
+      .footer-animated-border {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 4px;
+        background: linear-gradient(
+          90deg,
+          var(--m-blue),
+          var(--m-red),
+          var(--m-blue)
+        );
+        background-size: 200% 100%;
+        animation: gradientMove 3s linear infinite;
+      }
+      @keyframes gradientMove {
+        0% {
+          background-position: 100% 0;
+        }
+        100% {
+          background-position: -100% 0;
+        }
+      }
+      .footer-logo-box {
+        background: white;
+        padding: 10px 15px;
+        border-radius: 10px;
+        display: inline-block;
+        margin-bottom: 20px;
+        animation: floatLogo 4s ease-in-out infinite;
+      }
+      @keyframes floatLogo {
+        0% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-8px);
+        }
+        100% {
+          transform: translateY(0);
+        }
+      }
+      .site-footer h4 {
+        color: white;
+        font-family: "Montserrat", sans-serif;
+        font-size: 1.2rem;
+        margin-bottom: 25px;
+        position: relative;
+        padding-bottom: 10px;
+      }
+      .site-footer h4::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 40px;
+        height: 2px;
+        background-color: var(--m-red);
+      }
+      .footer-links {
+        list-style: none;
+        padding: 0;
+      }
+      .footer-links li {
+        margin-bottom: 12px;
+      }
+      .footer-links a {
+        color: #a0aec0;
+        text-decoration: none;
+        transition: all 0.3s;
+        display: inline-block;
+      }
+      .footer-links a:hover {
+        color: var(--m-red);
+        transform: translateX(5px);
+      }
+
+      /* Redes Sociales Animadas */
+      .social-icons {
+        display: flex;
+        gap: 15px;
+        margin-top: 20px;
+      }
+      .social-icon {
+        width: 45px;
+        height: 45px;
+        background: rgba(255, 255, 255, 0.05);
+        color: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.2rem;
+        text-decoration: none;
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+      .social-icon:hover {
+        color: white;
+        transform: translateY(-8px) scale(1.1);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+      }
+      .social-icon.fb:hover {
+        background: #1877f2;
+        border-color: #1877f2;
+      }
+      .social-icon.ig:hover {
+        background: #e1306c;
+        border-color: #e1306c;
+      }
+      .social-icon.tw:hover {
+        background: #1da1f2;
+        border-color: #1da1f2;
+      }
+
+      .footer-bottom {
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        margin-top: 50px;
+        padding-top: 20px;
+        text-align: center;
+        font-size: 0.9rem;
+      }
+
+      /* --- Botón WhatsApp Flotante --- */
+      .whatsapp-float {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        width: 65px;
+        height: 65px;
+        background-color: #25d366;
+        color: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 38px;
+        box-shadow: 0 10px 20px rgba(37, 211, 102, 0.3);
+        z-index: 1000;
+        text-decoration: none;
+        animation: pulse-wa 2s infinite;
+        transition: all 0.3s ease;
+      }
+      .whatsapp-float:hover {
+        background-color: #128c7e;
+        color: white;
+        transform: scale(1.1) rotate(10deg);
+      }
+      @keyframes pulse-wa {
+        0% {
+          box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.5);
+        }
+        70% {
+          box-shadow: 0 0 0 20px rgba(37, 211, 102, 0);
+        }
+        100% {
+          box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+        }
+      }
+
+      /* --- NUEVO: Sección Planes Recomendados --- */
+      .popular-plans-section {
+        padding: 80px 0;
+        background-color: var(--bg-gray);
+      }
+      .pricing-card {
+        background: #ffffff;
+        border-radius: 20px;
+        padding: 40px 30px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+        border: 1px solid rgba(0, 0, 0, 0.03);
+        transition: all 0.4s ease;
+        height: 100%;
+        position: relative;
+      }
+      .pricing-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 20px 40px rgba(0, 67, 138, 0.15);
+      }
+      .pricing-card.featured {
+        border: 2px solid var(--m-red);
+        transform: scale(1.05); /* Hace que la tarjeta central resalte */
+        z-index: 2;
+        box-shadow: 0 15px 35px rgba(227, 0, 15, 0.1);
+      }
+      .pricing-card.featured:hover {
+        transform: scale(1.05) translateY(-10px);
+      }
+      .pricing-badge {
+        position: absolute;
+        top: -15px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: var(--m-red);
+        color: white;
+        padding: 6px 20px;
+        border-radius: 50px;
+        font-weight: 700;
+        font-size: 0.85rem;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        box-shadow: 0 4px 10px rgba(227, 0, 15, 0.3);
+      }
+      .pricing-header h4 {
+        color: var(--m-blue-dark);
+        margin-bottom: 5px;
+      }
+      .pricing-price {
+        font-size: 2.2rem;
+        font-weight: 800;
+        color: var(--m-blue);
+        margin-bottom: 15px;
+        font-family: "Montserrat", sans-serif;
+      }
+      .pricing-features {
+        list-style: none;
+        padding: 0;
+        margin: 30px 0;
+      }
+      .pricing-features li {
+        margin-bottom: 15px;
+        color: var(--text-dark);
+        display: flex;
+        align-items: center;
+        font-size: 0.95rem;
+      }
+      .pricing-features li i {
+        color: var(--m-red);
+        margin-right: 12px;
+        font-size: 1.1rem;
+      }
+      .btn-pricing {
+        width: 100%;
+        padding: 12px;
+        border-radius: 10px;
+        font-weight: 700;
+        font-family: "Montserrat", sans-serif;
+        transition: all 0.3s ease;
+        text-align: center;
+        display: block;
+        text-decoration: none;
+      }
+      .btn-pricing-outline {
+        background: transparent;
+        border: 2px solid var(--m-blue);
+        color: var(--m-blue);
+      }
+      .btn-pricing-outline:hover {
+        background: var(--m-blue);
+        color: white;
+      }
+      .btn-pricing-solid {
+        background: var(--m-red);
+        color: white;
+        border: none;
+      }
+      .btn-pricing-solid:hover {
+        background: var(--m-red-hover);
+        color: white;
+      }
+
+      /* Responsividad para que no se rompa el diseño en móviles */
+      @media (max-width: 991px) {
+        .pricing-card.featured {
+          transform: scale(1);
+        }
+        .pricing-card.featured:hover {
+          transform: translateY(-10px);
+        }
+        .navbar-collapse {
+          background-color: rgba(255, 255, 255, 0.98);
+          padding: 20px;
+          border-radius: 15px;
+          margin-top: 15px;
+          box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+          text-align: center;
+        }
+        .navbar-custom .nav-link {
+          color: var(--text-dark) !important;
+          margin: 10px 0;
+        }
+        .hero {
+          text-align: center;
+        }
+        .hero-title {
+          font-size: 2.8rem;
+          margin-top: 40px;
+        }
+        .hero p {
+          margin-left: auto;
+          margin-right: auto;
+        }
+        .hero .btn-glow {
+          display: inline-block;
+          margin: 10px 5px !important;
+        }
+        .stats-section {
+          margin-top: -30px;
+        }
+        .stat-item {
+          margin-bottom: 20px;
+        }
+        .why-us-section {
+          padding: 60px 0;
+        }
+        .contact-map-section .form-card {
+          padding: 25px;
+        }
+        .site-footer {
+          text-align: center;
+        }
+        .site-footer h4::after {
+          left: 50%;
+          transform: translateX(-50%);
+        }
+        .social-icons {
+          justify-content: center;
+        }
+        .footer-links li.d-flex {
+          justify-content: center;
+        }
+      }
+
+      @media (max-width: 576px) {
+        .hero-title {
+          font-size: 2.2rem;
+        }
+        .section-title h2 {
+          font-size: 2rem;
+        }
+        .stat-number {
+          font-size: 2rem;
+        }
+        .stats-box {
+          padding: 30px 15px;
+        }
+        .hero .btn-glow {
+          display: block;
+          width: 100%;
+          margin: 10px 0 !important;
+        }
+        .map-card {
+          min-height: 300px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navbar Transparente que se vuelve sólida -->
+    <nav class="navbar navbar-expand-lg fixed-top navbar-custom" id="navbar">
+      <div class="container">
+        <a class="navbar-brand" href="index.html">
+          <img
+            src="logo.jpeg"
+            alt="Mediplus"
+            id="nav-logo"
+            style="border-radius: 5px; background: white; padding: 2px"
+          />
+        </a>
+
+        <button
+          class="navbar-toggler bg-white"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarContent"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarContent">
+          <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+            <li class="nav-item">
+              <a class="nav-link text-white" href="index.html">Inicio</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link text-white" href="planes.html"
+                >Planes Médicos</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link text-white" href="nosotros.html"
+                >Sobre Nosotros</a
+              >
+            </li>
+          </ul>
+          <div class="d-flex flex-column flex-lg-row mt-3 mt-lg-0">
+            <a
+              href="#contacto"
+              class="btn-glow ms-lg-3 text-center"
+              target="_blank"
+              style="padding: 10px 25px; font-size: 0.9rem"
+              >Cotiza Tu Plan
+            </a>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-content">
+        <div class="row">
+          <div class="col-lg-8">
+            <span class="badge bg-danger mb-3 py-2 px-3 fs-6 rounded-pill"
+              >Innovación y Respaldo Médico</span
+            >
+            <h1 class="hero-title">
+              Cuidamos de ti y de los tuyos, <span>sin excusas.</span>
+            </h1>
+            <p class="fs-4 mb-5 text-light opacity-75" style="max-width: 700px">
+              La plataforma de medicina prepagada más sólida del país. Respuesta
+              inmediata, clínicas de primera y una gestión diseñada para tu
+              tranquilidad.
+            </p>
+            <a href="#contacto" class="btn-glow me-3">Afíliate Hoy Mismo</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección de Estadísticas Flotantes -->
+    <section class="stats-section">
+      <div class="container">
+        <div class="stats-box">
+          <div class="row text-center g-4">
+            <div class="col-6 col-md-3 stat-item">
+              <i class="fa-solid fa-calendar-check"></i>
+              <div class="stat-number">
+                <span class="counter" data-target="15">0</span>+
+              </div>
+              <div class="stat-text">Años de Trayectoria</div>
+            </div>
+            <div class="col-6 col-md-3 stat-item">
+              <i class="fa-solid fa-users"></i>
+              <div class="stat-number">
+                <span class="counter" data-target="12000">0</span>+
+              </div>
+              <div class="stat-text">Afiliados Activos</div>
+            </div>
+            <div class="col-6 col-md-3 stat-item">
+              <i class="fa-solid fa-hospital"></i>
+              <div class="stat-number">
+                <span class="counter" data-target="85">0</span>+
+              </div>
+              <div class="stat-text">Clínicas Aliadas</div>
+            </div>
+            <div class="col-6 col-md-3 stat-item">
+              <i class="fa-solid fa-user-doctor"></i>
+              <div class="stat-number">
+                <span class="counter" data-target="450">0</span>+
+              </div>
+              <div class="stat-text">Especialistas</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="popular-plans-section">
+      <div class="container">
+        <div class="section-title">
+          <h2>Planes Más Solicitados</h2>
+          <p class="text-muted fs-5">
+            Coberturas diseñadas estratégicamente para cada etapa de tu vida.
+          </p>
+        </div>
+
+        <div class="row g-4 align-items-center">
+          <div class="col-lg-4 col-md-6">
+            <div class="pricing-card">
+              <div class="pricing-header">
+                <h4>Plan Esencial</h4>
+                <div class="pricing-price">Básico</div>
+                <p class="text-muted small">
+                  Ideal para prevención y atención primaria.
+                </p>
+              </div>
+              <ul class="pricing-features">
+                <li>
+                  <i class="fa-solid fa-check-circle"></i> Consultas Médicas
+                  Ilimitadas
+                </li>
+                <li>
+                  <i class="fa-solid fa-check-circle"></i> Exámenes de
+                  Laboratorio
+                </li>
+                <li>
+                  <i class="fa-solid fa-check-circle"></i> Telemedicina 24/7
+                </li>
+                <li class="text-muted opacity-50">
+                  <i class="fa-solid fa-times-circle text-muted"></i>
+                  Hospitalización
+                </li>
+              </ul>
+              <a href="#contacto" class="btn-pricing btn-pricing-outline"
+                >Cotizar Plan</a
+              >
+            </div>
+          </div>
+
+          <div class="col-lg-4 col-md-6">
+            <div class="pricing-card featured">
+              <div class="pricing-badge">Recomendado</div>
+              <div class="pricing-header text-center">
+                <h4>Familiar Premium</h4>
+                <div class="pricing-price">Integral</div>
+                <p class="text-muted small">
+                  Protección completa para ti y tus seres queridos.
+                </p>
+              </div>
+              <ul class="pricing-features">
+                <li>
+                  <i class="fa-solid fa-check-circle"></i> Red de Clínicas VIP
+                  Nacional
+                </li>
+                <li>
+                  <i class="fa-solid fa-check-circle"></i> Hospitalización y
+                  Cirugía
+                </li>
+                <li>
+                  <i class="fa-solid fa-check-circle"></i> Cobertura de
+                  Maternidad
+                </li>
+                <li>
+                  <i class="fa-solid fa-check-circle"></i> Odontología y
+                  Oftalmología
+                </li>
+                <li>
+                  <i class="fa-solid fa-check-circle"></i> Emergencias 24/7 sin
+                  recargos
+                </li>
+              </ul>
+              <a href="#contacto" class="btn-pricing btn-pricing-solid"
+                >Solicitar Asesoría</a
+              >
+            </div>
+          </div>
+
+          <div class="col-lg-4 col-md-6">
+            <div class="pricing-card">
+              <div class="pricing-header">
+                <h4>Plan Corporativo</h4>
+                <div class="pricing-price">Empresas</div>
+                <p class="text-muted small">
+                  Protege el capital humano de tu negocio.
+                </p>
+              </div>
+              <ul class="pricing-features">
+                <li>
+                  <i class="fa-solid fa-check-circle"></i> Cobertura Colectiva
+                  Flexible
+                </li>
+                <li>
+                  <i class="fa-solid fa-check-circle"></i> Jornadas de Salud
+                  In-Company
+                </li>
+                <li>
+                  <i class="fa-solid fa-check-circle"></i> Tarifas Especiales
+                  por Volumen
+                </li>
+                <li>
+                  <i class="fa-solid fa-check-circle"></i> Gestor de Cuentas
+                  Asignado
+                </li>
+              </ul>
+              <a href="#contacto" class="btn-pricing btn-pricing-outline"
+                >Cotizar para Empresa</a
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="why-us-section">
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-6 mb-5 mb-lg-0">
+            <div class="why-us-image-wrapper">
+              <img
+                src="professional_clinic.png"
+                alt="Clínica Moderna y Profesional"
+                class="img-fluid why-us-img"
+              />
+              <div class="experience-badge d-none d-md-block">
+                <span
+                  class="fs-1 fw-bold text-white d-block"
+                  style="line-height: 1"
+                  >15+</span
+                >
+                <span
+                  class="text-white-50 small text-uppercase tracking-wider"
+                  style="letter-spacing: 1px"
+                  >Años de Excelencia</span
+                >
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <div class="text-start mb-5">
+              <span
+                class="text-uppercase fw-bold mb-2 d-block"
+                style="
+                  color: var(--m-red);
+                  letter-spacing: 2px;
+                  font-size: 0.9rem;
+                "
+                >Tu Salud Primero</span
+              >
+              <h2 class="display-5 fw-bold mb-3">
+                ¿Por qué elegir
+                <span style="color: var(--m-blue)">Mediplus?</span>
+              </h2>
+              <p class="text-muted fs-5">
+                Razones que nos convierten en tu mejor aliado en salud integral,
+                combinando tecnología, atención de primera y empatía.
+              </p>
+            </div>
+
+            <div class="why-us-features">
+              <!-- Item 1 -->
+              <div class="d-flex mb-3 align-items-start feature-item-premium">
+                <div class="feature-icon-wrapper flex-shrink-0">
+                  <i class="fa-solid fa-hospital-user"></i>
+                </div>
+                <div class="ms-4">
+                  <h4 class="h5 fw-bold mb-2">Red de Clínicas Top</h4>
+                  <p class="text-muted mb-0" style="line-height: 1.6">
+                    Mantenemos convenios directos con los mejores centros
+                    médicos a nivel nacional, garantizando instalaciones de
+                    primera y atención VIP en todo momento.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Item 2 -->
+              <div class="d-flex mb-3 align-items-start feature-item-premium">
+                <div class="feature-icon-wrapper flex-shrink-0">
+                  <i class="fa-solid fa-file-signature"></i>
+                </div>
+                <div class="ms-4">
+                  <h4 class="h5 fw-bold mb-2">Trámites Sin Burocracia</h4>
+                  <p class="text-muted mb-0" style="line-height: 1.6">
+                    Simplificamos la salud. Nuestro proceso de emisión de cartas
+                    avales y reembolsos es digital, rápido y completamente
+                    transparente para que no pierdas tiempo.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Item 3 -->
+              <div class="d-flex align-items-start feature-item-premium">
+                <div class="feature-icon-wrapper flex-shrink-0">
+                  <i class="fa-solid fa-user-nurse"></i>
+                </div>
+                <div class="ms-4">
+                  <h4 class="h5 fw-bold mb-2">Asesoría Médica 24/7</h4>
+                  <p class="text-muted mb-0" style="line-height: 1.6">
+                    Ponemos a tu disposición orientación telefónica de
+                    emergencia y servicios de telemedicina a cualquier hora, los
+                    365 días del año.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección de Testimonios (Slider) -->
+    <section class="testimonials-section">
+      <div class="container">
+        <div class="section-title">
+          <h2>Experiencias Reales</h2>
+          <p class="text-muted fs-5">
+            Descubre por qué tantas familias y empresas confían en Mediplus.
+          </p>
+        </div>
+
+        <div
+          id="testimonialSlider"
+          class="carousel slide pb-5"
+          data-bs-ride="carousel"
+          data-bs-interval="5000"
+        >
+          <div class="carousel-indicators" style="bottom: -10px">
+            <button
+              type="button"
+              data-bs-target="#testimonialSlider"
+              data-bs-slide-to="0"
+              class="active"
+            ></button>
+            <button
+              type="button"
+              data-bs-target="#testimonialSlider"
+              data-bs-slide-to="1"
+            ></button>
+            <button
+              type="button"
+              data-bs-target="#testimonialSlider"
+              data-bs-slide-to="2"
+            ></button>
+          </div>
+
+          <div class="carousel-inner">
+            <!-- Testimonio 1 -->
+            <div class="carousel-item active">
+              <div class="row justify-content-center">
+                <div class="col-lg-8">
+                  <div class="testimonial-card">
+                    <i class="fa-solid fa-quote-right quote-icon"></i>
+                    <div class="stars">
+                      <i class="fa-solid fa-star"></i
+                      ><i class="fa-solid fa-star"></i
+                      ><i class="fa-solid fa-star"></i
+                      ><i class="fa-solid fa-star"></i
+                      ><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">
+                      "La atención fue increíble. Tuve una emergencia a
+                      medianoche y el ingreso a la clínica se procesó en minutos
+                      gracias a la carta aval electrónica. El mejor respaldo que
+                      he tenido."
+                    </p>
+                    <div class="testimonial-author">
+                      <img
+                        src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=150&auto=format&fit=crop"
+                        alt="Cliente"
+                        class="author-avatar"
+                      />
+                      <div class="author-info">
+                        <h5>Mariana López</h5>
+                        <p>Afiliada Plan Familiar Premium</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Testimonio 2 -->
+            <div class="carousel-item">
+              <div class="row justify-content-center">
+                <div class="col-lg-8">
+                  <div class="testimonial-card">
+                    <i class="fa-solid fa-quote-right quote-icon"></i>
+                    <div class="stars">
+                      <i class="fa-solid fa-star"></i
+                      ><i class="fa-solid fa-star"></i
+                      ><i class="fa-solid fa-star"></i
+                      ><i class="fa-solid fa-star"></i
+                      ><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">
+                      "Como dueños de empresa buscábamos una póliza confiable
+                      para nuestros empleados. Mediplus nos ofreció tarifas
+                      competitivas y una red médica que abarca toda la ciudad."
+                    </p>
+                    <div class="testimonial-author">
+                      <img
+                        src="https://images.unsplash.com/photo-1560250097-0b93528c311a?q=80&w=150&auto=format&fit=crop"
+                        alt="Cliente"
+                        class="author-avatar"
+                      />
+                      <div class="author-info">
+                        <h5>Roberto Fernández</h5>
+                        <p>Gerente General - Plan Corporativo</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Testimonio 3 -->
+            <div class="carousel-item">
+              <div class="row justify-content-center">
+                <div class="col-lg-8">
+                  <div class="testimonial-card">
+                    <i class="fa-solid fa-quote-right quote-icon"></i>
+                    <div class="stars">
+                      <i class="fa-solid fa-star"></i
+                      ><i class="fa-solid fa-star"></i
+                      ><i class="fa-solid fa-star"></i
+                      ><i class="fa-solid fa-star"></i
+                      ><i class="fa-solid fa-star-half-stroke"></i>
+                    </div>
+                    <p class="testimonial-text">
+                      "Excelente plataforma. Solicitar reembolsos y citas
+                      médicas es súper sencillo. Tienen una atención al cliente
+                      por WhatsApp que resuelve cualquier duda casi al
+                      instante."
+                    </p>
+                    <div class="testimonial-author">
+                      <img
+                        src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=150&auto=format&fit=crop"
+                        alt="Cliente"
+                        class="author-avatar"
+                      />
+                      <div class="author-info">
+                        <h5>Carlos Mendoza</h5>
+                        <p>Afiliado Plan Individual</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <button
+            class="carousel-control-prev d-none d-md-flex"
+            type="button"
+            data-bs-target="#testimonialSlider"
+            data-bs-slide="prev"
+          >
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Previous</span>
+          </button>
+          <button
+            class="carousel-control-next d-none d-md-flex"
+            type="button"
+            data-bs-target="#testimonialSlider"
+            data-bs-slide="next"
+          >
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Next</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- NUEVO: Sección Preguntas Frecuentes (FAQ) -->
+    <section class="faq-section" id="faq">
+      <div class="container">
+        <div class="section-title">
+          <h2>Preguntas Frecuentes</h2>
+          <p class="text-muted fs-5">
+            Aclaramos tus dudas para que tomes la mejor decisión de salud.
+          </p>
+        </div>
+
+        <div class="row justify-content-center">
+          <div class="col-lg-8">
+            <div class="accordion" id="accordionFAQ">
+              <!-- Pregunta 1 -->
+              <div class="accordion-item">
+                <h2 class="accordion-header" id="headingOne">
+                  <button
+                    class="accordion-button"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#collapseOne"
+                    aria-expanded="true"
+                    aria-controls="collapseOne"
+                  >
+                    <i class="fa-solid fa-truck-medical me-3 text-danger"></i>
+                    ¿Cómo procedo en caso de una emergencia médica?
+                  </button>
+                </h2>
+                <div
+                  id="collapseOne"
+                  class="accordion-collapse collapse show"
+                  aria-labelledby="headingOne"
+                  data-bs-parent="#accordionFAQ"
+                >
+                  <div class="accordion-body">
+                    En caso de emergencia, puedes dirigirte directamente a
+                    cualquiera de nuestras clínicas aliadas presentando
+                    únicamente tu cédula de identidad. Paralelamente, puedes
+                    comunicarte a nuestra línea
+                    <strong>0800-MEDIPLUS</strong> activa 24/7 para que nuestros
+                    operadores coordinen tu ingreso de manera inmediata y sin
+                    contratiempos.
+                  </div>
+                </div>
+              </div>
+
+              <!-- Pregunta 2 -->
+              <div class="accordion-item">
+                <h2 class="accordion-header" id="headingTwo">
+                  <button
+                    class="accordion-button collapsed"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#collapseTwo"
+                    aria-expanded="false"
+                    aria-controls="collapseTwo"
+                  >
+                    <i class="fa-solid fa-file-signature me-3 text-danger"></i>
+                    ¿Cuánto tiempo demora la emisión de una carta aval?
+                  </button>
+                </h2>
+                <div
+                  id="collapseTwo"
+                  class="accordion-collapse collapse"
+                  aria-labelledby="headingTwo"
+                  data-bs-parent="#accordionFAQ"
+                >
+                  <div class="accordion-body">
+                    La emisión de cartas avales para cirugías electivas o
+                    procedimientos programados tiene un tiempo estimado de
+                    respuesta de <strong>48 a 72 horas hábiles</strong>, una vez
+                    que se han consignado todos los recaudos médicos requeridos
+                    (informe médico, presupuesto de la clínica y exámenes de
+                    laboratorio).
+                  </div>
+                </div>
+              </div>
+
+              <!-- Pregunta 3 -->
+              <div class="accordion-item">
+                <h2 class="accordion-header" id="headingThree">
+                  <button
+                    class="accordion-button collapsed"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#collapseThree"
+                    aria-expanded="false"
+                    aria-controls="collapseThree"
+                  >
+                    <i class="fa-solid fa-clock me-3 text-danger"></i> ¿Cuáles
+                    son los tiempos de espera (carencia) al afiliarme?
+                  </button>
+                </h2>
+                <div
+                  id="collapseThree"
+                  class="accordion-collapse collapse"
+                  aria-labelledby="headingThree"
+                  data-bs-parent="#accordionFAQ"
+                >
+                  <div class="accordion-body">
+                    Las emergencias médicas (accidentes, apendicitis, etc.)
+                    están cubiertas <strong>desde el primer día</strong> de
+                    vigencia de tu contrato. Para patologías preexistentes,
+                    maternidad o cirugías electivas, existen plazos de espera
+                    estándar en el mercado que te serán detallados con total
+                    transparencia al momento de tu cotización.
+                  </div>
+                </div>
+              </div>
+
+              <!-- Pregunta 4 -->
+              <div class="accordion-item">
+                <h2 class="accordion-header" id="headingFour">
+                  <button
+                    class="accordion-button collapsed"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#collapseFour"
+                    aria-expanded="false"
+                    aria-controls="collapseFour"
+                  >
+                    <i class="fa-solid fa-users me-3 text-danger"></i> ¿Puedo
+                    afiliar a mis padres o familiares directos?
+                  </button>
+                </h2>
+                <div
+                  id="collapseFour"
+                  class="accordion-collapse collapse"
+                  aria-labelledby="headingFour"
+                  data-bs-parent="#accordionFAQ"
+                >
+                  <div class="accordion-body">
+                    ¡Por supuesto! Contamos con
+                    <strong>Planes Familiares</strong> diseñados para que puedas
+                    incluir a tu cónyuge, hijos y padres. Cada uno contará con
+                    su propia cobertura y los mismos beneficios de nuestra red
+                    médica, obteniendo además tarifas preferenciales por ser un
+                    grupo familiar.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección Contacto Premium (Formulario + Mapa) -->
+    <section id="contacto" class="contact-map-section">
+      <div class="container">
+        <div class="section-title">
+          <h2>Conéctate con Mediplus</h2>
+          <p class="text-muted fs-5">
+            Visítanos en nuestra sede corporativa o escríbenos directamente.
+          </p>
+        </div>
+
+        <div class="row g-5">
+          <!-- Lado Izquierdo: Formulario -->
+          <div class="col-lg-5">
+            <div class="form-card">
+              <h3 class="mb-4">Envíanos un Mensaje</h3>
+              <p class="text-muted mb-4">
+                Completa tus datos y un asesor especializado te contactará en
+                menos de 24 horas.
+              </p>
+
+              <form id="contactForm">
+                <div class="form-floating mb-3">
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="nombre"
+                    placeholder="Nombre completo"
+                    required
+                  />
+                  <label for="nombre"
+                    ><i class="fa-solid fa-user text-muted me-2"></i> Nombre y
+                    Apellido</label
+                  >
+                </div>
+                <div class="form-floating mb-3">
+                  <input
+                    type="tel"
+                    class="form-control"
+                    id="telefono"
+                    placeholder="Teléfono"
+                    required
+                  />
+                  <label for="telefono"
+                    ><i class="fa-solid fa-phone text-muted me-2"></i>
+                    Teléfono</label
+                  >
+                </div>
+                <div class="form-floating mb-3">
+                  <input
+                    type="email"
+                    class="form-control"
+                    id="correo"
+                    placeholder="Correo electrónico"
+                    required
+                  />
+                  <label for="correo"
+                    ><i class="fa-solid fa-envelope text-muted me-2"></i> Correo
+                    Electrónico</label
+                  >
+                </div>
+                <div class="form-floating mb-4">
+                  <textarea
+                    class="form-control"
+                    id="mensaje"
+                    placeholder="Mensaje"
+                    style="height: 120px"
+                    required
+                  ></textarea>
+                  <label for="mensaje"
+                    ><i class="fa-solid fa-comment text-muted me-2"></i> ¿En qué
+                    podemos ayudarte?</label
+                  >
+                </div>
+                <button type="submit" class="btn-submit">
+                  Enviar Solicitud <i class="fa-solid fa-paper-plane ms-2"></i>
+                </button>
+              </form>
+            </div>
+          </div>
+
+          <!-- Lado Derecho: Mapa de Google -->
+          <div class="col-lg-7">
+            <div class="map-card">
+              <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3920.7878707063996!2d-71.6542858!3d10.6735671!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8e899942bedeadfd%3A0x650c976e6a92922!2sMEDIPLUS!5e0!3m2!1ses-419!2sve!4v1781333643252!5m2!1ses-419!2sve"
+                allowfullscreen=""
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+              ></iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer Profesional Animado -->
+    <footer class="site-footer">
+      <div class="footer-animated-border"></div>
+      <div class="container">
+        <div class="row g-5">
+          <!-- Columna 1: Info -->
+          <div class="col-lg-4 col-md-6">
+            <div class="footer-logo-box">
+              <img src="logo.jpeg" alt="Mediplus Logo" height="40" />
+            </div>
+            <p class="mb-4">
+              Somos líderes en medicina prepagada, dedicados a salvaguardar tu
+              patrimonio y la salud de tu familia mediante una red clínica de
+              excelencia y procesos ágiles.
+            </p>
+            <p class="mb-0 text-white">
+              <i class="fa-solid fa-shield-halved text-danger me-2"></i> RIF:
+              J-30300973-5
+            </p>
+          </div>
+
+          <!-- Columna 2: Links -->
+          <div class="col-lg-2 col-md-6">
+            <h4>Navegación</h4>
+            <ul class="footer-links">
+              <li>
+                <a href="index.html"
+                  ><i class="fa-solid fa-angle-right me-2 text-danger"></i>
+                  Inicio</a
+                >
+              </li>
+              <li>
+                <a href="planes.html"
+                  ><i class="fa-solid fa-angle-right me-2 text-danger"></i>
+                  Planes de Salud</a
+                >
+              </li>
+              <li>
+                <a href="nosotros.html"
+                  ><i class="fa-solid fa-angle-right me-2 text-danger"></i>
+                  Conócenos</a
+                >
+              </li>
+              <li>
+                <a href="#contacto"
+                  ><i class="fa-solid fa-angle-right me-2 text-danger"></i>
+                  Contacto</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <!-- Columna 3: Contacto -->
+          <div class="col-lg-3 col-md-6">
+            <h4>Contáctanos</h4>
+            <ul class="footer-links">
+              <li class="d-flex align-items-center text-white mb-3">
+                <div
+                  class="bg-danger rounded-circle p-2 me-3 d-flex align-items-center justify-content-center"
+                  style="width: 35px; height: 35px"
+                >
+                  <i class="fa-solid fa-phone"></i>
+                </div>
+                0800-MEDIPLUS
+              </li>
+              <li class="d-flex align-items-center text-white mb-3">
+                <div
+                  class="bg-danger rounded-circle p-2 me-3 d-flex align-items-center justify-content-center"
+                  style="width: 35px; height: 35px"
+                >
+                  <i class="fa-solid fa-envelope"></i>
+                </div>
+                info@mediplus.com.ve
+              </li>
+              <li class="d-flex align-items-center text-white">
+                <div
+                  class="bg-danger rounded-circle p-2 me-3 d-flex align-items-center justify-content-center"
+                  style="width: 35px; height: 35px"
+                >
+                  <i class="fa-solid fa-location-dot"></i>
+                </div>
+                Sede Corporativa, Zulia.
+              </li>
+            </ul>
+          </div>
+
+          <!-- Columna 4: Redes Sociales -->
+          <div class="col-lg-3 col-md-6">
+            <h4>Síguenos</h4>
+            <p>
+              Únete a nuestra comunidad para recibir tips de salud y novedades.
+            </p>
+            <div class="social-icons">
+              <a href="#" class="social-icon fb"
+                ><i class="fa-brands fa-facebook-f"></i
+              ></a>
+              <a
+                href="https://www.instagram.com/mediplusve/?hl=es"
+                target="_blank"
+                class="social-icon ig"
+                ><i class="fa-brands fa-instagram"></i
+              ></a>
+              <a href="#" class="social-icon tw"
+                ><i class="fa-brands fa-twitter"></i
+              ></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p class="mb-0">
+            &copy; 2026 Mediplus Medicina Prepagada. Diseñado para la
+            Excelencia. Todos los derechos reservados.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Botón Flotante WhatsApp -->
+    <a
+      href="https://wa.me/58000000000?text=Hola,%20estoy%20interesado%20en%20los%20planes%20de%20Mediplus."
+      class="whatsapp-float"
+      target="_blank"
+    >
+      <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- Scripts -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <script>
+      $(document).ready(function () {
+        // Efecto de Navbar
+        $(window).scroll(function () {
+          if ($(this).scrollTop() > 50) {
+            $(".navbar-custom").addClass("scrolled");
+          } else {
+            $(".navbar-custom").removeClass("scrolled");
+          }
+        });
+
+        // Animación del Contador de Números (Estadísticas)
+        let counted = false;
+        $(window).scroll(function () {
+          let oTop = $(".stats-section").offset().top - window.innerHeight;
+          if (counted == false && $(window).scrollTop() > oTop) {
+            $(".counter").each(function () {
+              let $this = $(this),
+                countTo = $this.attr("data-target");
+              $({ countNum: $this.text() }).animate(
+                {
+                  countNum: countTo,
+                },
+                {
+                  duration: 2000,
+                  easing: "swing",
+                  step: function () {
+                    $this.text(Math.floor(this.countNum));
+                  },
+                  complete: function () {
+                    $this.text(this.countNum);
+                  },
+                },
+              );
+            });
+            counted = true;
+          }
+        });
+
+        // Manejo del Formulario con SweetAlert2
+        $("#contactForm").on("submit", function (e) {
+          e.preventDefault();
+
+          Swal.fire({
+            title: "¡Información Recibida!",
+            text: "Gracias por contactar a Mediplus. En breve nos comunicaremos contigo.",
+            icon: "success",
+            background: "#ffffff",
+            confirmButtonColor: "#00438a",
+            confirmButtonText: "Excelente",
+            customClass: {
+              popup: "rounded-4 shadow-lg",
+            },
+          });
+
+          $(this).trigger("reset");
+        });
+
+        // Animación suave al hacer clic en los enlaces internos
+        $('a[href^="#"]').on("click", function (event) {
+          var target = $(this.getAttribute("href"));
+          if (target.length) {
+            event.preventDefault();
+            $("html, body")
+              .stop()
+              .animate(
+                {
+                  scrollTop: target.offset().top - 70,
+                },
+                600,
+              );
+          }
+        });
+      });
+    </script>
+  </body>
+</html>

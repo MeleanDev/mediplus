@@ -1,0 +1,875 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sobre Nosotros | Mediplus</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Nunito:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <style>
+      :root {
+        /* Paleta de Colores Extraída del Logo */
+        --m-blue: #00438a;
+        --m-blue-dark: #031b33;
+        --m-red: #e3000f;
+        --m-red-hover: #b3000c;
+        --text-dark: #2d3748;
+        --text-gray: #718096;
+        --bg-gray: #f7fafc;
+      }
+
+      body {
+        font-family: "Nunito", sans-serif;
+        color: var(--text-dark);
+        background-color: #ffffff;
+        overflow-x: hidden;
+      }
+
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6 {
+        font-family: "Montserrat", sans-serif;
+        font-weight: 700;
+        color: var(--m-blue-dark);
+      }
+
+      /* --- Navbar Dinámica (Igual al Index) --- */
+      .navbar-custom {
+        padding: 15px 0;
+        transition: all 0.4s ease-in-out;
+        background-color: transparent;
+      }
+      .navbar-custom.scrolled {
+        background-color: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        padding: 10px 0;
+      }
+      .navbar-brand img {
+        height: 55px;
+        transition: all 0.3s ease;
+      }
+      .nav-link {
+        font-family: "Montserrat", sans-serif;
+        font-weight: 600;
+        font-size: 0.9rem;
+        margin: 0 10px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        position: relative;
+        transition: color 0.3s ease;
+      }
+      .navbar-custom .nav-link {
+        color: #ffffff !important;
+      }
+      .navbar-custom.scrolled .nav-link {
+        color: var(--text-dark) !important;
+      }
+      .navbar-custom .nav-link:hover,
+      .navbar-custom.scrolled .nav-link:hover {
+        color: var(--m-red) !important;
+      }
+      .nav-link::after {
+        content: "";
+        position: absolute;
+        width: 0;
+        height: 2px;
+        bottom: 0;
+        left: 50%;
+        background-color: var(--m-red);
+        transition: all 0.3s ease;
+        transform: translateX(-50%);
+      }
+      .nav-link:hover::after {
+        width: 100%;
+      }
+
+      /* Enlace activo para saber en qué página estamos */
+      .nav-link.active-page::after {
+        width: 100%;
+      }
+      .navbar-custom.scrolled .nav-link.active-page {
+        color: var(--m-red) !important;
+      }
+
+      .btn-glow {
+        background: var(--m-red);
+        color: white;
+        font-family: "Montserrat", sans-serif;
+        font-weight: 700;
+        padding: 15px 35px;
+        border-radius: 50px;
+        border: none;
+        font-size: 1.1rem;
+        box-shadow: 0 10px 20px rgba(227, 0, 15, 0.3);
+        transition: all 0.3s ease;
+        text-decoration: none;
+        display: inline-block;
+      }
+      .btn-glow:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 15px 25px rgba(227, 0, 15, 0.4);
+        background: var(--m-red-hover);
+        color: white;
+      }
+
+      /* --- Page Header (Hero Corto Interno) --- */
+      .page-header {
+        position: relative;
+        height: 50vh;
+        min-height: 400px;
+        display: flex;
+        align-items: center;
+        background: url("https://images.unsplash.com/photo-1551076805-e18690c5e53b?q=80&w=2000")
+          center/cover no-repeat;
+        margin-bottom: 80px;
+      }
+      .page-header::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(
+          135deg,
+          rgba(3, 27, 51, 0.95) 0%,
+          rgba(0, 67, 138, 0.8) 100%
+        );
+      }
+      .page-header-content {
+        position: relative;
+        z-index: 2;
+        color: white;
+        text-align: center;
+        width: 100%;
+        margin-top: 50px;
+      }
+      .page-title {
+        color: white;
+        font-size: clamp(2.5rem, 4vw, 3.5rem);
+        font-weight: 800;
+        margin-bottom: 15px;
+      }
+      .breadcrumb-custom {
+        display: flex;
+        justify-content: center;
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        font-size: 0.95rem;
+        font-weight: 600;
+      }
+      .breadcrumb-custom li {
+        color: rgba(255, 255, 255, 0.7);
+      }
+      .breadcrumb-custom li a {
+        color: white;
+        text-decoration: none;
+        transition: color 0.3s;
+      }
+      .breadcrumb-custom li a:hover {
+        color: var(--m-red);
+      }
+      .breadcrumb-custom li::after {
+        content: "\f105";
+        font-family: "Font Awesome 6 Free";
+        font-weight: 900;
+        margin: 0 10px;
+        color: rgba(255, 255, 255, 0.5);
+      }
+      .breadcrumb-custom li:last-child::after {
+        content: "";
+      }
+
+      /* --- Sección: Nuestra Esencia (Misión y Visión) --- */
+      .essence-section {
+        padding: 60px 0 100px;
+      }
+      .essence-subtitle {
+        color: var(--m-red);
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        font-size: 0.85rem;
+        margin-bottom: 15px;
+        display: block;
+      }
+      .essence-title {
+        font-size: 2.5rem;
+        line-height: 1.2;
+        margin-bottom: 30px;
+      }
+
+      /* Tarjetas de Misión y Visión */
+      .mv-card {
+        background: white;
+        padding: 35px;
+        border-radius: 20px;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.06);
+        margin-bottom: 30px;
+        border-left: 5px solid var(--m-blue);
+        transition: all 0.4s ease;
+      }
+      .mv-card.vision {
+        border-left-color: var(--m-red);
+      }
+      .mv-card:hover {
+        transform: translateX(10px);
+        box-shadow: 0 20px 40px rgba(0, 67, 138, 0.1);
+      }
+      .mv-icon {
+        font-size: 2.5rem;
+        color: var(--m-blue);
+        margin-bottom: 20px;
+      }
+      .mv-card.vision .mv-icon {
+        color: var(--m-red);
+      }
+
+      /* Imágenes Asimétricas */
+      .image-grid {
+        position: relative;
+        height: 100%;
+        min-height: 500px;
+      }
+      .img-main {
+        width: 80%;
+        border-radius: 20px;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        position: absolute;
+        top: 0;
+        right: 0;
+        z-index: 1;
+      }
+
+      /* --- Sección: Valores --- */
+      .values-section {
+        background-color: var(--bg-gray);
+        padding: 100px 0;
+      }
+      .section-header {
+        text-align: center;
+        margin-bottom: 70px;
+      }
+      .section-header h2 {
+        font-size: 2.5rem;
+        position: relative;
+        display: inline-block;
+        padding-bottom: 15px;
+      }
+      .section-header h2::after {
+        content: "";
+        position: absolute;
+        width: 80px;
+        height: 4px;
+        background: var(--m-red);
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        border-radius: 2px;
+      }
+      .value-box {
+        background: white;
+        padding: 40px 30px;
+        border-radius: 20px;
+        text-align: center;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
+        transition: all 0.4s ease;
+        height: 100%;
+        border: 1px solid rgba(0, 0, 0, 0.03);
+      }
+      .value-box:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 20px 40px rgba(0, 67, 138, 0.1);
+        border-color: rgba(0, 67, 138, 0.1);
+      }
+      .value-icon {
+        width: 80px;
+        height: 80px;
+        background: rgba(0, 67, 138, 0.05);
+        color: var(--m-blue);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2rem;
+        margin: 0 auto 25px;
+        transition: all 0.4s ease;
+      }
+      .value-box:hover .value-icon {
+        background: var(--m-blue);
+        color: white;
+        transform: scale(1.1);
+      }
+      .value-box h4 {
+        margin-bottom: 15px;
+        font-size: 1.25rem;
+      }
+      .value-box p {
+        color: var(--text-gray);
+        font-size: 0.95rem;
+        margin-bottom: 0;
+      }
+
+      /* --- Call to Action (CTA) Banner --- */
+      .cta-section {
+        padding: 80px 0;
+        background: linear-gradient(
+          135deg,
+          var(--m-blue-dark) 0%,
+          var(--m-blue) 100%
+        );
+        color: white;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+      }
+      .cta-section::before {
+        content: "\f479"; /* Icono FontAwesome de medicina */
+        font-family: "Font Awesome 6 Free";
+        font-weight: 900;
+        position: absolute;
+        font-size: 20rem;
+        color: rgba(255, 255, 255, 0.03);
+        top: -50px;
+        right: -50px;
+        transform: rotate(-15deg);
+      }
+
+      /* --- Footer Animado y Único (Igual al Index) --- */
+      .site-footer {
+        background-color: var(--m-blue-dark);
+        color: #a0aec0;
+        padding: 80px 0 30px;
+        position: relative;
+        overflow: hidden;
+      }
+      .footer-animated-border {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 4px;
+        background: linear-gradient(
+          90deg,
+          var(--m-blue),
+          var(--m-red),
+          var(--m-blue)
+        );
+        background-size: 200% 100%;
+        animation: gradientMove 3s linear infinite;
+      }
+      @keyframes gradientMove {
+        0% {
+          background-position: 100% 0;
+        }
+        100% {
+          background-position: -100% 0;
+        }
+      }
+      .footer-logo-box {
+        background: white;
+        padding: 10px 15px;
+        border-radius: 10px;
+        display: inline-block;
+        margin-bottom: 20px;
+      }
+      .site-footer h4 {
+        color: white;
+        font-family: "Montserrat", sans-serif;
+        font-size: 1.2rem;
+        margin-bottom: 25px;
+        position: relative;
+        padding-bottom: 10px;
+      }
+      .site-footer h4::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 40px;
+        height: 2px;
+        background-color: var(--m-red);
+      }
+      .footer-links {
+        list-style: none;
+        padding: 0;
+      }
+      .footer-links li {
+        margin-bottom: 12px;
+      }
+      .footer-links a {
+        color: #a0aec0;
+        text-decoration: none;
+        transition: all 0.3s;
+        display: inline-block;
+      }
+      .footer-links a:hover {
+        color: var(--m-red);
+        transform: translateX(5px);
+      }
+      .social-icons {
+        display: flex;
+        gap: 15px;
+        margin-top: 20px;
+      }
+      .social-icon {
+        width: 45px;
+        height: 45px;
+        background: rgba(255, 255, 255, 0.05);
+        color: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.2rem;
+        text-decoration: none;
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+      .social-icon:hover {
+        color: white;
+        transform: translateY(-8px) scale(1.1);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+      }
+      .social-icon.fb:hover {
+        background: #1877f2;
+        border-color: #1877f2;
+      }
+      .social-icon.ig:hover {
+        background: #e1306c;
+        border-color: #e1306c;
+      }
+      .social-icon.tw:hover {
+        background: #1da1f2;
+        border-color: #1da1f2;
+      }
+      .footer-bottom {
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        margin-top: 50px;
+        padding-top: 20px;
+        text-align: center;
+        font-size: 0.9rem;
+      }
+
+      /* --- Botón WhatsApp Flotante --- */
+      .whatsapp-float {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        width: 65px;
+        height: 65px;
+        background-color: #25d366;
+        color: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 38px;
+        box-shadow: 0 10px 20px rgba(37, 211, 102, 0.3);
+        z-index: 1000;
+        text-decoration: none;
+        animation: pulse-wa 2s infinite;
+        transition: all 0.3s ease;
+      }
+      .whatsapp-float:hover {
+        background-color: #128c7e;
+        color: white;
+        transform: scale(1.1) rotate(10deg);
+      }
+      @keyframes pulse-wa {
+        0% {
+          box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.5);
+        }
+        70% {
+          box-shadow: 0 0 0 20px rgba(37, 211, 102, 0);
+        }
+        100% {
+          box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+        }
+      }
+
+      /* Responsive adjustments */
+      @media (max-width: 991px) {
+        .image-grid {
+          min-height: 400px;
+          margin-top: 50px;
+        }
+        .img-main {
+          width: 90%;
+          position: relative;
+        }
+        .navbar-collapse {
+          background-color: rgba(255, 255, 255, 0.98);
+          padding: 20px;
+          border-radius: 15px;
+          margin-top: 15px;
+          box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        .navbar-custom .nav-link {
+          color: var(--text-dark) !important;
+          margin: 10px 0;
+        }
+        .site-footer {
+          text-align: center;
+        }
+        .site-footer h4::after {
+          left: 50%;
+          transform: translateX(-50%);
+        }
+        .social-icons {
+          justify-content: center;
+        }
+        .footer-links li.d-flex {
+          justify-content: center;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg fixed-top navbar-custom" id="navbar">
+      <div class="container">
+        <a class="navbar-brand" href="index.html">
+          <img
+            src="logo.jpeg"
+            alt="Mediplus"
+            id="nav-logo"
+            style="border-radius: 5px; background: white; padding: 2px"
+          />
+        </a>
+
+        <button
+          class="navbar-toggler bg-white"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarContent"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse text-center" id="navbarContent">
+          <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+            <li class="nav-item">
+              <a class="nav-link text-white" href="index.html">Inicio</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link text-white" href="planes.html"
+                >Planes Médicos</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link text-white" href="nosotros.html"
+                >Sobre Nosotros</a
+              >
+            </li>
+          </ul>
+          <div class="d-flex flex-column flex-lg-row mt-3 mt-lg-0">
+            <a
+              href="#contacto"
+              class="btn-glow mb-2 mb-lg-0 text-center"
+              target="_blank"
+              style="padding: 10px 25px; font-size: 0.9rem"
+              >Validación de Estado de Plan
+            </a>
+            <a
+              href="#contacto"
+              class="btn-glow ms-lg-3 text-center"
+              target="_blank"
+              style="padding: 10px 25px; font-size: 0.9rem"
+              >Pago en Línea
+            </a>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <header class="page-header">
+      <div class="container page-header-content">
+        <h1 class="page-title">Sobre Nosotros</h1>
+        <ul class="breadcrumb-custom">
+          <li><a href="index.html">Inicio</a></li>
+          <li>La Empresa</li>
+        </ul>
+      </div>
+    </header>
+
+    <section class="essence-section">
+      <div class="container">
+        <div class="row align-items-center">
+          <div class="col-lg-6 pe-lg-5">
+            <span class="essence-subtitle">Tradición y Respaldo</span>
+            <h2 class="essence-title">
+              Más de 15 años cuidando la salud de los venezolanos.
+            </h2>
+            <p class="text-muted fs-5 mb-5">
+              En Mediplus (J-30300973-5), entendemos que la salud es tu activo
+              más valioso. Nacimos con el propósito de ofrecer un sistema de
+              medicina prepagada que elimine la burocracia, brindando atención
+              médica oportuna, humana y de alta calidad técnica a través de la
+              mejor red de clínicas del occidente y el resto del país.
+            </p>
+
+            <div class="mv-card">
+              <i class="fa-solid fa-bullseye mv-icon"></i>
+              <h4>Nuestra Misión</h4>
+              <p class="text-muted mb-0">
+                Administrar riesgos de salud de manera eficiente, garantizando a
+                nuestros afiliados un acceso rápido y confiable a servicios
+                médicos integrales, protegiendo así su patrimonio familiar y
+                corporativo.
+              </p>
+            </div>
+
+            <div class="mv-card vision">
+              <i class="fa-solid fa-eye mv-icon"></i>
+              <h4>Nuestra Visión</h4>
+              <p class="text-muted mb-0">
+                Ser la principal organización administradora de salud (OAS) en
+                Venezuela, reconocida por nuestra innovación tecnológica,
+                solidez financiera y la empatía de nuestro servicio al cliente.
+              </p>
+            </div>
+          </div>
+
+          <div class="col-lg-6">
+            <div class="image-grid">
+              <img src="logo.jpeg" alt="Médicos Mediplus" class="img-main" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="values-section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Los pilares de nuestro servicio</h2>
+          <p class="text-muted fs-5">
+            Cada decisión en Mediplus está guiada por principios
+            inquebrantables.
+          </p>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-lg-3 col-md-6">
+            <div class="value-box">
+              <div class="value-icon">
+                <i class="fa-solid fa-hand-holding-heart"></i>
+              </div>
+              <h4>Empatía</h4>
+              <p>
+                Entendemos que detrás de cada solicitud hay una persona
+                preocupada por su salud. Actuamos con sensibilidad y rapidez.
+              </p>
+            </div>
+          </div>
+          <div class="col-lg-3 col-md-6">
+            <div class="value-box">
+              <div class="value-icon">
+                <i class="fa-solid fa-fingerprint"></i>
+              </div>
+              <h4>Transparencia</h4>
+              <p>
+                Condiciones claras, sin letras pequeñas. Prometemos solo lo que
+                podemos cumplir para mantener intacta tu confianza.
+              </p>
+            </div>
+          </div>
+          <div class="col-lg-3 col-md-6">
+            <div class="value-box">
+              <div class="value-icon">
+                <i class="fa-solid fa-microchip"></i>
+              </div>
+              <h4>Innovación</h4>
+              <p>
+                Invertimos en tecnología para agilizar trámites, desde la
+                emisión de cartas avales hasta telemedicina 24/7.
+              </p>
+            </div>
+          </div>
+          <div class="col-lg-3 col-md-6">
+            <div class="value-box">
+              <div class="value-icon">
+                <i class="fa-solid fa-award"></i>
+              </div>
+              <h4>Excelencia</h4>
+              <p>
+                Exigimos los más altos estándares a nuestra red de clínicas
+                aliadas y profesionales de la salud adscritos.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-section">
+      <div class="container position-relative z-2">
+        <h2 class="text-white display-5 fw-bold mb-4">
+          La salud no espera. Nosotros tampoco.
+        </h2>
+        <p class="fs-4 text-white-50 mb-5 max-w-700 mx-auto">
+          Únete a los miles de afiliados que ya disfrutan de la tranquilidad de
+          estar respaldados por la mejor red médica.
+        </p>
+        <a
+          href="index.html#contacto"
+          class="btn-glow bg-white text-dark"
+          style="box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2)"
+          >Solicitar Cotización Ahora</a
+        >
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <div class="footer-animated-border"></div>
+      <div class="container">
+        <div class="row g-5">
+          <div class="col-lg-4 col-md-6">
+            <div class="footer-logo-box">
+              <img src="logo.jpeg" alt="Mediplus Logo" height="40" />
+            </div>
+            <p class="mb-4">
+              Somos líderes en medicina prepagada, dedicados a salvaguardar tu
+              patrimonio y la salud de tu familia mediante una red clínica de
+              excelencia y procesos ágiles.
+            </p>
+            <p class="mb-0 text-white">
+              <i class="fa-solid fa-shield-halved text-danger me-2"></i> RIF:
+              J-30300973-5
+            </p>
+          </div>
+          <div class="col-lg-2 col-md-6">
+            <h4>Navegación</h4>
+            <ul class="footer-links">
+              <li>
+                <a href="index.html"
+                  ><i class="fa-solid fa-angle-right me-2 text-danger"></i>
+                  Inicio</a
+                >
+              </li>
+              <li>
+                <a href="planes.html"
+                  ><i class="fa-solid fa-angle-right me-2 text-danger"></i>
+                  Planes de Salud</a
+                >
+              </li>
+              <li>
+                <a href="nosotros.html"
+                  ><i class="fa-solid fa-angle-right me-2 text-danger"></i>
+                  Conócenos</a
+                >
+              </li>
+              <li>
+                <a href="index.html#contacto"
+                  ><i class="fa-solid fa-angle-right me-2 text-danger"></i>
+                  Contacto</a
+                >
+              </li>
+            </ul>
+          </div>
+          <div class="col-lg-3 col-md-6">
+            <h4>Contáctanos</h4>
+            <ul class="footer-links">
+              <li class="d-flex align-items-center text-white mb-3">
+                <div
+                  class="bg-danger rounded-circle p-2 me-3 d-flex align-items-center justify-content-center"
+                  style="width: 35px; height: 35px"
+                >
+                  <i class="fa-solid fa-phone"></i>
+                </div>
+                0800-MEDIPLUS
+              </li>
+              <li class="d-flex align-items-center text-white mb-3">
+                <div
+                  class="bg-danger rounded-circle p-2 me-3 d-flex align-items-center justify-content-center"
+                  style="width: 35px; height: 35px"
+                >
+                  <i class="fa-solid fa-envelope"></i>
+                </div>
+                info@mediplus.com.ve
+              </li>
+              <li class="d-flex align-items-center text-white">
+                <div
+                  class="bg-danger rounded-circle p-2 me-3 d-flex align-items-center justify-content-center"
+                  style="width: 35px; height: 35px"
+                >
+                  <i class="fa-solid fa-location-dot"></i>
+                </div>
+                Sede Corporativa, Zulia.
+              </li>
+            </ul>
+          </div>
+          <div class="col-lg-3 col-md-6">
+            <h4>Síguenos</h4>
+            <p>
+              Únete a nuestra comunidad para recibir tips de salud y novedades.
+            </p>
+            <div class="social-icons">
+              <a href="#" class="social-icon fb"
+                ><i class="fa-brands fa-facebook-f"></i
+              ></a>
+              <a
+                href="https://www.instagram.com/mediplusve/?hl=es"
+                target="_blank"
+                class="social-icon ig"
+                ><i class="fa-brands fa-instagram"></i
+              ></a>
+              <a href="#" class="social-icon tw"
+                ><i class="fa-brands fa-twitter"></i
+              ></a>
+            </div>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p class="mb-0">
+            © 2026 Mediplus Medicina Prepagada. Diseñado para la Excelencia.
+            Todos los derechos reservados.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <a
+      href="https://wa.me/58000000000?text=Hola,%20quisiera%20más%20información%20sobre%20Mediplus."
+      class="whatsapp-float"
+      target="_blank"
+    >
+      <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      $(document).ready(function () {
+        // Efecto de Navbar
+        $(window).scroll(function () {
+          if ($(this).scrollTop() > 50) {
+            $(".navbar-custom").addClass("scrolled");
+          } else {
+            $(".navbar-custom").removeClass("scrolled");
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
