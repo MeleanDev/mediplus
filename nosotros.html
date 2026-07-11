@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="es">
   <head>
     <meta charset="UTF-8" />
@@ -543,6 +543,68 @@
           justify-content: center;
         }
       }
+      /* --- Nosotros Premium Animations --- */
+      .page-header-nosotros {
+        position: relative;
+        height: 55vh;
+        min-height: 450px;
+        display: flex;
+        align-items: center;
+        background: url("https://images.unsplash.com/photo-1551076805-e1869043e560?q=80&w=2000")
+          center/cover no-repeat fixed;
+        margin-bottom: 60px;
+      }
+      .page-header-nosotros::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          135deg,
+          rgba(3, 27, 51, 0.95) 0%,
+          rgba(227, 0, 15, 0.85) 100%
+        );
+      }
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(40px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .fade-in-up {
+        animation: fadeInUp 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275)
+          forwards;
+        opacity: 0;
+      }
+      @keyframes float {
+        0% {
+          transform: translateY(0px);
+        }
+        50% {
+          transform: translateY(-15px);
+        }
+        100% {
+          transform: translateY(0px);
+        }
+      }
+      .floating-icon {
+        animation: float 4s ease-in-out infinite;
+      }
+      .delay-1 {
+        animation-delay: 0.1s;
+      }
+      .delay-2 {
+        animation-delay: 0.3s;
+      }
+      .delay-3 {
+        animation-delay: 0.5s;
+      }
+      .delay-4 {
+        animation-delay: 0.7s;
+      }
     </style>
   </head>
   <body>
@@ -572,6 +634,14 @@
               <a class="nav-link text-white" href="index.html">Inicio</a>
             </li>
             <li class="nav-item">
+              <a class="nav-link text-white" href="servicios.html">Servicios</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link text-white" href="zonas.html"
+                >Zonas de Atención</a
+              >
+            </li>
+            <li class="nav-item">
               <a class="nav-link text-white" href="planes.html"
                 >Planes Médicos</a
               >
@@ -595,12 +665,38 @@
       </div>
     </nav>
 
-    <header class="page-header">
-      <div class="container page-header-content">
-        <h1 class="page-title">Sobre Nosotros</h1>
+    <!-- Header Especial para Nosotros -->
+    <header class="page-header-nosotros">
+      <div
+        class="container page-header-content text-center"
+        style="z-index: 2; position: relative"
+      >
+        <div class="floating-icon mb-4">
+          <i
+            class="fa-solid fa-heart-pulse"
+            style="
+              font-size: 5rem;
+              color: white;
+              filter: drop-shadow(0 10px 15px rgba(0, 0, 0, 0.3));
+            "
+          ></i>
+        </div>
+        <h1
+          class="page-title"
+          style="
+            font-size: clamp(3rem, 5vw, 4.5rem);
+            letter-spacing: -1px;
+            text-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+          "
+        >
+          Sobre Nosotros
+        </h1>
+        <p class="fs-4 text-white-50 max-w-700 mx-auto mb-4">
+          Conoce a la familia detrás de tu tranquilidad y bienestar.
+        </p>
         <ul class="breadcrumb-custom">
           <li><a href="index.html">Inicio</a></li>
-          <li>La Empresa</li>
+          <li>Sobre Nosotros</li>
         </ul>
       </div>
     </header>
@@ -663,7 +759,7 @@
         </div>
 
         <div class="row g-4">
-          <div class="col-lg-3 col-md-6">
+          <div class="col-lg-3 col-md-6 fade-in-up delay-1">
             <div class="value-box">
               <div class="value-icon">
                 <i class="fa-solid fa-hand-holding-heart"></i>
@@ -675,7 +771,7 @@
               </p>
             </div>
           </div>
-          <div class="col-lg-3 col-md-6">
+          <div class="col-lg-3 col-md-6 fade-in-up delay-2">
             <div class="value-box">
               <div class="value-icon">
                 <i class="fa-solid fa-fingerprint"></i>
@@ -687,7 +783,7 @@
               </p>
             </div>
           </div>
-          <div class="col-lg-3 col-md-6">
+          <div class="col-lg-3 col-md-6 fade-in-up delay-3">
             <div class="value-box">
               <div class="value-icon">
                 <i class="fa-solid fa-microchip"></i>
@@ -699,7 +795,7 @@
               </p>
             </div>
           </div>
-          <div class="col-lg-3 col-md-6">
+          <div class="col-lg-3 col-md-6 fade-in-up delay-4">
             <div class="value-box">
               <div class="value-icon">
                 <i class="fa-solid fa-award"></i>
@@ -721,7 +817,7 @@
           La salud no espera. Nosotros tampoco.
         </h2>
         <p class="fs-4 text-white-50 mb-5 max-w-700 mx-auto">
-          Únete a los miles de afiliados que ya disfrutan de la tranquilidad de
+          ÚÚnete a los miles de afiliados que ya disfrutan de la tranquilidad de
           estar respaldados por la mejor red médica.
         </p>
         <a
@@ -780,7 +876,7 @@
               </li>
             </ul>
           </div>
-          <div class="col-lg-3 col-md-6">
+          <div class="col-lg-3 col-md-6 fade-in-up delay-5">
             <h4>Contáctanos</h4>
             <ul class="footer-links">
               <li class="d-flex align-items-center text-white mb-3">
@@ -812,10 +908,10 @@
               </li>
             </ul>
           </div>
-          <div class="col-lg-3 col-md-6">
+          <div class="col-lg-3 col-md-6 fade-in-up delay-6">
             <h4>Síguenos</h4>
             <p>
-              Únete a nuestra comunidad para recibir tips de salud y novedades.
+              ÚÚnete a nuestra comunidad para recibir tips de salud y novedades.
             </p>
             <div class="social-icons">
               <a href="#" class="social-icon fb"

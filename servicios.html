@@ -1,0 +1,1014 @@
+﻿<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Planes Médicos | Mediplus</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Nunito:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <style>
+      :root {
+        /* Paleta de Colores Extraída del Logo */
+        --m-blue: #00438a;
+        --m-blue-dark: #031b33;
+        --m-red: #e3000f;
+        --m-red-hover: #b3000c;
+        --text-dark: #2d3748;
+        --text-gray: #718096;
+        --bg-gray: #f7fafc;
+      }
+
+      body {
+        font-family: "Nunito", sans-serif;
+        color: var(--text-dark);
+        background-color: #ffffff;
+        overflow-x: hidden;
+      }
+
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6 {
+        font-family: "Montserrat", sans-serif;
+        font-weight: 700;
+        color: var(--m-blue-dark);
+      }
+
+      /* --- Navbar Dinámica --- */
+      .navbar-custom {
+        padding: 15px 0;
+        transition: all 0.4s ease-in-out;
+        background-color: transparent;
+      }
+      .navbar-custom.scrolled {
+        background-color: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        padding: 10px 0;
+      }
+      .navbar-brand img {
+        height: 55px;
+        transition: all 0.3s ease;
+      }
+      .nav-link {
+        font-family: "Montserrat", sans-serif;
+        font-weight: 600;
+        font-size: 0.9rem;
+        margin: 0 10px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        position: relative;
+        transition: color 0.3s ease;
+      }
+      .navbar-custom .nav-link {
+        color: #ffffff !important;
+      }
+      .navbar-custom.scrolled .nav-link {
+        color: var(--text-dark) !important;
+      }
+      .navbar-custom .nav-link:hover,
+      .navbar-custom.scrolled .nav-link:hover {
+        color: var(--m-red) !important;
+      }
+      .nav-link::after {
+        content: "";
+        position: absolute;
+        width: 0;
+        height: 2px;
+        bottom: 0;
+        left: 50%;
+        background-color: var(--m-red);
+        transition: all 0.3s ease;
+        transform: translateX(-50%);
+      }
+      .nav-link:hover::after,
+      .nav-link.active-page::after {
+        width: 100%;
+      }
+      .navbar-custom.scrolled .nav-link.active-page {
+        color: var(--m-red) !important;
+      }
+
+      .btn-glow {
+        background: var(--m-red);
+        color: white;
+        font-family: "Montserrat", sans-serif;
+        font-weight: 700;
+        padding: 15px 35px;
+        border-radius: 50px;
+        border: none;
+        font-size: 1.1rem;
+        box-shadow: 0 10px 20px rgba(227, 0, 15, 0.3);
+        transition: all 0.3s ease;
+        text-decoration: none;
+        display: inline-block;
+      }
+      .btn-glow:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 15px 25px rgba(227, 0, 15, 0.4);
+        background: var(--m-red-hover);
+        color: white;
+      }
+
+      /* --- Page Header --- */
+      .page-header {
+        position: relative;
+        height: 50vh;
+        min-height: 400px;
+        display: flex;
+        align-items: center;
+        background: url("https://images.unsplash.com/photo-1505751172876-fa1923c5c528?q=80&w=2000")
+          center/cover no-repeat;
+        margin-bottom: 80px;
+      }
+      .page-header::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(
+          135deg,
+          rgba(3, 27, 51, 0.95) 0%,
+          rgba(0, 67, 138, 0.8) 100%
+        );
+      }
+      .page-header-content {
+        position: relative;
+        z-index: 2;
+        color: white;
+        text-align: center;
+        width: 100%;
+        margin-top: 50px;
+      }
+      .page-title {
+        color: white;
+        font-size: clamp(2.5rem, 4vw, 3.5rem);
+        font-weight: 800;
+        margin-bottom: 15px;
+      }
+      .breadcrumb-custom {
+        display: flex;
+        justify-content: center;
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        font-size: 0.95rem;
+        font-weight: 600;
+      }
+      .breadcrumb-custom li {
+        color: rgba(255, 255, 255, 0.7);
+      }
+      .breadcrumb-custom li a {
+        color: white;
+        text-decoration: none;
+        transition: color 0.3s;
+      }
+      .breadcrumb-custom li a:hover {
+        color: var(--m-red);
+      }
+      .breadcrumb-custom li::after {
+        content: "\f105";
+        font-family: "Font Awesome 6 Free";
+        font-weight: 900;
+        margin: 0 10px;
+        color: rgba(255, 255, 255, 0.5);
+      }
+      .breadcrumb-custom li:last-child::after {
+        content: "";
+      }
+
+      /* --- Planes de Salud (Pricing Cards) --- */
+      .pricing-section {
+        padding: 40px 0 100px;
+        background-color: var(--bg-gray);
+      }
+      .section-header {
+        text-align: center;
+        margin-bottom: 60px;
+      }
+      .section-header h2 {
+        font-size: 2.5rem;
+        position: relative;
+        display: inline-block;
+        padding-bottom: 15px;
+      }
+      .section-header h2::after {
+        content: "";
+        position: absolute;
+        width: 80px;
+        height: 4px;
+        background: var(--m-red);
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        border-radius: 2px;
+      }
+
+      .pricing-card {
+        background: white;
+        border-radius: 20px;
+        padding: 40px 30px;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.05);
+        transition: all 0.4s ease;
+        position: relative;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        border: 1px solid rgba(0, 0, 0, 0.03);
+      }
+      .pricing-card:hover {
+        transform: translateY(-15px);
+        box-shadow: 0 30px 60px rgba(0, 67, 138, 0.15);
+        border-color: rgba(0, 67, 138, 0.1);
+      }
+      .pricing-card.premium {
+        background: var(--m-blue-dark);
+        color: white;
+        transform: scale(1.05);
+        z-index: 2;
+        box-shadow: 0 20px 50px rgba(0, 67, 138, 0.2);
+      }
+      .pricing-card.premium:hover {
+        transform: scale(1.05) translateY(-10px);
+      }
+      .premium-badge {
+        position: absolute;
+        top: -15px;
+        right: 30px;
+        background: var(--m-red);
+        color: white;
+        padding: 8px 20px;
+        border-radius: 20px;
+        font-weight: 700;
+        font-size: 0.85rem;
+        box-shadow: 0 5px 15px rgba(227, 0, 15, 0.4);
+      }
+
+      .plan-icon {
+        width: 70px;
+        height: 70px;
+        background: rgba(0, 67, 138, 0.05);
+        color: var(--m-blue);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2rem;
+        margin-bottom: 25px;
+        transition: all 0.3s;
+      }
+      .pricing-card.premium .plan-icon {
+        background: rgba(255, 255, 255, 0.1);
+        color: white;
+      }
+      .pricing-card:hover .plan-icon {
+        transform: rotateY(180deg);
+      }
+
+      .plan-name {
+        font-size: 1.5rem;
+        margin-bottom: 10px;
+        color: var(--m-blue-dark);
+      }
+      .pricing-card.premium .plan-name {
+        color: white;
+      }
+
+      .plan-coverage {
+        font-family: "Montserrat", sans-serif;
+        font-size: 2.2rem;
+        font-weight: 800;
+        margin-bottom: 5px;
+        color: var(--m-blue);
+      }
+      .pricing-card.premium .plan-coverage {
+        color: white;
+      }
+      .coverage-label {
+        font-size: 0.9rem;
+        color: var(--text-gray);
+        margin-bottom: 30px;
+        display: block;
+      }
+      .pricing-card.premium .coverage-label {
+        color: rgba(255, 255, 255, 0.7);
+      }
+
+      .plan-features {
+        list-style: none;
+        padding: 0;
+        margin: 0 0 30px 0;
+        flex-grow: 1;
+      }
+      .plan-features li {
+        margin-bottom: 15px;
+        position: relative;
+        padding-left: 30px;
+        font-size: 0.95rem;
+      }
+      .pricing-card.premium .plan-features li {
+        color: rgba(255, 255, 255, 0.9);
+      }
+      .plan-features li::before {
+        content: "\f00c";
+        font-family: "Font Awesome 6 Free";
+        font-weight: 900;
+        position: absolute;
+        left: 0;
+        top: 2px;
+        color: var(--m-red);
+      }
+
+      .btn-plan {
+        width: 100%;
+        padding: 12px;
+        border-radius: 50px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        transition: all 0.3s;
+        text-align: center;
+        text-decoration: none;
+        font-family: "Montserrat", sans-serif;
+      }
+      .btn-outline-plan {
+        background: transparent;
+        border: 2px solid var(--m-blue);
+        color: var(--m-blue);
+      }
+      .btn-outline-plan:hover {
+        background: var(--m-blue);
+        color: white;
+        box-shadow: 0 10px 20px rgba(0, 67, 138, 0.2);
+      }
+      .btn-premium {
+        background: var(--m-red);
+        border: 2px solid var(--m-red);
+        color: white;
+        box-shadow: 0 10px 20px rgba(227, 0, 15, 0.3);
+      }
+      .btn-premium:hover {
+        background: white;
+        color: var(--m-red);
+        border-color: white;
+      }
+
+      /* --- CTA Banner --- */
+      .cta-section {
+        padding: 80px 0;
+        background: linear-gradient(
+          135deg,
+          var(--m-blue-dark) 0%,
+          var(--m-blue) 100%
+        );
+        color: white;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+      }
+      .cta-section::before {
+        content: "\f479";
+        font-family: "Font Awesome 6 Free";
+        font-weight: 900;
+        position: absolute;
+        font-size: 20rem;
+        color: rgba(255, 255, 255, 0.03);
+        top: -50px;
+        right: -50px;
+        transform: rotate(-15deg);
+      }
+
+      /* --- Footer --- */
+      .site-footer {
+        background-color: var(--m-blue-dark);
+        color: #a0aec0;
+        padding: 80px 0 30px;
+        position: relative;
+        overflow: hidden;
+      }
+      .footer-animated-border {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 4px;
+        background: linear-gradient(
+          90deg,
+          var(--m-blue),
+          var(--m-red),
+          var(--m-blue)
+        );
+        background-size: 200% 100%;
+        animation: gradientMove 3s linear infinite;
+      }
+      @keyframes gradientMove {
+        0% {
+          background-position: 100% 0;
+        }
+        100% {
+          background-position: -100% 0;
+        }
+      }
+      .footer-logo-box {
+        background: white;
+        padding: 10px 15px;
+        border-radius: 10px;
+        display: inline-block;
+        margin-bottom: 20px;
+      }
+      .site-footer h4 {
+        color: white;
+        font-family: "Montserrat", sans-serif;
+        font-size: 1.2rem;
+        margin-bottom: 25px;
+        position: relative;
+        padding-bottom: 10px;
+      }
+      .site-footer h4::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 40px;
+        height: 2px;
+        background-color: var(--m-red);
+      }
+      .footer-links {
+        list-style: none;
+        padding: 0;
+      }
+      .footer-links li {
+        margin-bottom: 12px;
+      }
+      .footer-links a {
+        color: #a0aec0;
+        text-decoration: none;
+        transition: all 0.3s;
+        display: inline-block;
+      }
+      .footer-links a:hover {
+        color: var(--m-red);
+        transform: translateX(5px);
+      }
+      .social-icons {
+        display: flex;
+        gap: 15px;
+        margin-top: 20px;
+      }
+      .social-icon {
+        width: 45px;
+        height: 45px;
+        background: rgba(255, 255, 255, 0.05);
+        color: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.2rem;
+        text-decoration: none;
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+      .social-icon:hover {
+        color: white;
+        transform: translateY(-8px) scale(1.1);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+      }
+      .social-icon.fb:hover {
+        background: #1877f2;
+        border-color: #1877f2;
+      }
+      .social-icon.ig:hover {
+        background: #e1306c;
+        border-color: #e1306c;
+      }
+      .social-icon.tw:hover {
+        background: #1da1f2;
+        border-color: #1da1f2;
+      }
+      .footer-bottom {
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        margin-top: 50px;
+        padding-top: 20px;
+        text-align: center;
+        font-size: 0.9rem;
+      }
+
+      /* --- Botón WhatsApp Flotante --- */
+      .whatsapp-float {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        width: 65px;
+        height: 65px;
+        background-color: #25d366;
+        color: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 38px;
+        box-shadow: 0 10px 20px rgba(37, 211, 102, 0.3);
+        z-index: 1000;
+        text-decoration: none;
+        animation: pulse-wa 2s infinite;
+        transition: all 0.3s ease;
+      }
+      .whatsapp-float:hover {
+        background-color: #128c7e;
+        color: white;
+        transform: scale(1.1) rotate(10deg);
+      }
+      @keyframes pulse-wa {
+        0% {
+          box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.5);
+        }
+        70% {
+          box-shadow: 0 0 0 20px rgba(37, 211, 102, 0);
+        }
+        100% {
+          box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+        }
+      }
+
+      /* Responsive adjustments */
+      @media (max-width: 991px) {
+        .pricing-card.premium {
+          transform: none;
+          margin-top: 20px;
+          margin-bottom: 20px;
+        }
+        .pricing-card.premium:hover {
+          transform: translateY(-10px);
+        }
+        .navbar-collapse {
+          background-color: rgba(255, 255, 255, 0.98);
+          padding: 20px;
+          border-radius: 15px;
+          margin-top: 15px;
+          box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        .navbar-custom .nav-link {
+          color: var(--text-dark) !important;
+          margin: 10px 0;
+        }
+        .site-footer {
+          text-align: center;
+        }
+        .site-footer h4::after {
+          left: 50%;
+          transform: translateX(-50%);
+        }
+        .social-icons {
+          justify-content: center;
+        }
+        .footer-links li.d-flex {
+          justify-content: center;
+        }
+      }
+    
+      /* --- Premium Design Classes --- */
+      .glass-panel {
+        background: rgba(255, 255, 255, 0.85);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+      }
+      .hover-lift {
+        transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1), box-shadow 0.4s cubic-bezier(0.165, 0.84, 0.44, 1) !important;
+        border: none !important;
+      }
+      .hover-lift:hover {
+        transform: translateY(-8px) scale(1.02) !important;
+        box-shadow: 0 20px 40px rgba(0, 67, 138, 0.12), 0 10px 15px rgba(0, 0, 0, 0.05) !important;
+      }
+      .rounded-xl {
+        border-radius: 1.5rem !important;
+      }
+      .icon-wrapper-gradient {
+        background: linear-gradient(135deg, rgba(0, 67, 138, 0.1) 0%, rgba(227, 0, 15, 0.05) 100%);
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.4s ease;
+      }
+      .hover-lift:hover .icon-wrapper-gradient {
+        background: linear-gradient(135deg, var(--m-blue) 0%, var(--m-blue-dark) 100%);
+      }
+      .hover-lift:hover .icon-wrapper-gradient i {
+        color: white !important;
+      }
+      .text-gradient {
+        background: linear-gradient(90deg, var(--m-blue) 0%, var(--m-red) 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+      /* --- Servicios Premium Styles --- */
+      .page-header-services {
+        position: relative;
+        height: 50vh;
+        min-height: 400px;
+        display: flex;
+        align-items: center;
+        background: url("https://images.unsplash.com/photo-1579684385127-1ef15d508118?q=80&w=2000") center/cover no-repeat fixed;
+        margin-bottom: 60px;
+      }
+      .page-header-services::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(135deg, rgba(3,27,51,0.9) 0%, rgba(227,0,15,0.7) 100%);
+      }
+      .service-card {
+        transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        border: 1px solid rgba(0,0,0,0.05);
+        position: relative;
+        overflow: hidden;
+        z-index: 1;
+      }
+      .service-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 5px;
+        background: linear-gradient(90deg, var(--m-blue), var(--m-red));
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 0.5s ease;
+        z-index: 2;
+      }
+      .service-card:hover {
+        transform: translateY(-15px);
+        box-shadow: 0 25px 50px rgba(0, 67, 138, 0.15) !important;
+      }
+      .service-card:hover::before {
+        transform: scaleX(1);
+      }
+      .service-card .icon-wrapper-gradient {
+        transition: all 0.5s ease;
+        position: relative;
+        z-index: 2;
+      }
+      .service-card:hover .icon-wrapper-gradient {
+        transform: scale(1.2) translateY(-10px);
+      }
+      .service-card:hover .icon-wrapper-gradient i {
+        color: var(--m-red) !important;
+      }
+      .service-card::after {
+        content: '\f105';
+        font-family: 'Font Awesome 6 Free';
+        font-weight: 900;
+        position: absolute;
+        bottom: -30px;
+        right: 30px;
+        font-size: 2rem;
+        color: rgba(227,0,15,0.1);
+        transition: all 0.5s ease;
+      }
+      .service-card:hover::after {
+        bottom: 20px;
+        color: var(--m-red);
+      }
+      
+      @keyframes float {
+        0% { transform: translateY(0px); }
+        50% { transform: translateY(-10px); }
+        100% { transform: translateY(0px); }
+      }
+      .floating-icon {
+        animation: float 4s ease-in-out infinite;
+      }
+      @keyframes zoomIn {
+        from { opacity: 0; transform: scale(0.9); }
+        to { opacity: 1; transform: scale(1); }
+      }
+      .zoom-in {
+        animation: zoomIn 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        opacity: 0;
+      }
+      .delay-1 { animation-delay: 0.1s; }
+      .delay-2 { animation-delay: 0.2s; }
+      .delay-3 { animation-delay: 0.3s; }
+      .delay-4 { animation-delay: 0.4s; }
+      .delay-5 { animation-delay: 0.5s; }
+      .delay-6 { animation-delay: 0.6s; }
+    </style>
+
+  </head>
+  <body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg fixed-top navbar-custom" id="navbar">
+      <div class="container">
+        <a class="navbar-brand" href="index.html">
+          <img
+            src="logo.jpeg"
+            alt="Mediplus"
+            id="nav-logo"
+            style="border-radius: 5px; background: white; padding: 2px"
+          />
+        </a>
+
+        <button
+          class="navbar-toggler bg-white"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarContent"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarContent">
+          <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+            <li class="nav-item">              <a class="nav-link text-white" href="index.html">Inicio</a>            </li>
+            <li class="nav-item">              <a class="nav-link text-white" href="servicios.html">Servicios</a>            </li>
+            <li class="nav-item">              <a class="nav-link text-white" href="zonas.html">Zonas de Atención</a>            </li>
+            <li class="nav-item">
+              <a class="nav-link text-white" href="planes.html"
+                >Planes Médicos</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link text-white" href="nosotros.html"
+                >Sobre Nosotros</a
+              >
+            </li>
+          </ul>
+          <div class="d-flex flex-column flex-lg-row mt-3 mt-lg-0">
+            <a
+              href="index.html#contacto"
+              class="btn-glow ms-lg-3 text-center"
+              target="_blank"
+              style="padding: 10px 25px; font-size: 0.9rem"
+              >Cotiza Tu Plan
+            </a>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Header -->
+        <!-- Header Especial para Servicios -->
+    <header class="page-header-services">
+      <div class="container page-header-content text-center" style="z-index: 2; position: relative;">
+        <div class="floating-icon mb-4">
+          <i class="fa-solid fa-laptop-medical" style="font-size: 5rem; color: white; filter: drop-shadow(0 10px 15px rgba(0,0,0,0.3));"></i>
+        </div>
+        <h1 class="page-title" style="font-size: clamp(3rem, 5vw, 4.5rem); letter-spacing: -1px; text-shadow: 0 5px 15px rgba(0,0,0,0.3);">Servicios Médicos</h1>
+        <p class="fs-4 text-white-50 max-w-700 mx-auto mb-4">Atención integral diseñada para cuidar cada aspecto de tu salud con excelencia y tecnología de vanguardia.</p>
+        <ul class="breadcrumb-custom">
+          <li><a href="index.html">Inicio</a></li>
+          <li>Servicios</li>
+        </ul>
+      </div>
+    </header>
+
+    <!-- Services Section -->
+    <section class="services-section py-5 bg-light" id="servicios">
+      <div class="container">
+        <div class="section-title text-center mb-5">
+          <h2 style="color: var(--m-blue-dark);">Servicios Que Ofrecemos</h2>
+          <p class="text-muted fs-5">Atención integral diseñada para cuidar cada aspecto de tu salud con excelencia.</p>
+        </div>
+        <div class="row g-4 text-center mt-3">
+          <div class="col-md-4 col-sm-6 zoom-in delay-1">
+            <div class="p-5 bg-white rounded-xl shadow-sm h-100 glass-panel d-flex flex-column align-items-center service-card">
+              <div class="icon-wrapper-gradient mb-4">
+                <i class="fa-solid fa-stethoscope fs-2" style="color: var(--m-blue); transition: color 0.4s ease;"></i>
+              </div>
+              <h4 class="mb-3 fw-bold" style="color: var(--m-blue-dark);">Atención Primaria</h4>
+              <p class="text-muted small mb-0 lh-lg">Consultas generales preventivas y de control para toda la familia, asegurando tu bienestar continuo.</p>
+            </div>
+          </div>
+          <div class="col-md-4 col-sm-6 zoom-in delay-2">
+            <div class="p-5 bg-white rounded-xl shadow-sm h-100 glass-panel d-flex flex-column align-items-center service-card">
+              <div class="icon-wrapper-gradient mb-4">
+                <i class="fa-solid fa-microscope fs-2" style="color: var(--m-blue); transition: color 0.4s ease;"></i>
+              </div>
+              <h4 class="mb-3 fw-bold" style="color: var(--m-blue-dark);">Laboratorio Clínico</h4>
+              <p class="text-muted small mb-0 lh-lg">Exámenes de rutina y especializados con Tecnología avanzada para resultados rápidos y sumamente confiables.</p>
+            </div>
+          </div>
+          <div class="col-md-4 col-sm-6 zoom-in delay-3">
+            <div class="p-5 bg-white rounded-xl shadow-sm h-100 glass-panel d-flex flex-column align-items-center service-card">
+              <div class="icon-wrapper-gradient mb-4">
+                <i class="fa-solid fa-x-ray fs-2" style="color: var(--m-blue); transition: color 0.4s ease;"></i>
+              </div>
+              <h4 class="mb-3 fw-bold" style="color: var(--m-blue-dark);">Imagenología</h4>
+              <p class="text-muted small mb-0 lh-lg">Equipos de última generación para ecografías, rayos X y estudios precisos para un Diagnóstico oportuno.</p>
+            </div>
+          </div>
+          <div class="col-md-4 col-sm-6 zoom-in delay-4">
+            <div class="p-5 bg-white rounded-xl shadow-sm h-100 glass-panel d-flex flex-column align-items-center service-card">
+              <div class="icon-wrapper-gradient mb-4">
+                <i class="fa-solid fa-heart-pulse fs-2" style="color: var(--m-blue); transition: color 0.4s ease;"></i>
+              </div>
+              <h4 class="mb-3 fw-bold" style="color: var(--m-blue-dark);">Especialidades Médicas</h4>
+              <p class="text-muted small mb-0 lh-lg">Extensa red de médicos especialistas altamente calificados en diversas ramas de la salud.</p>
+            </div>
+          </div>
+          <div class="col-md-4 col-sm-6 zoom-in delay-5">
+            <div class="p-5 bg-white rounded-xl shadow-sm h-100 glass-panel d-flex flex-column align-items-center service-card">
+              <div class="icon-wrapper-gradient mb-4">
+                <i class="fa-solid fa-truck-medical fs-2" style="color: var(--m-blue); transition: color 0.4s ease;"></i>
+              </div>
+              <h4 class="mb-3 fw-bold" style="color: var(--m-blue-dark);">Atención de Emergencias</h4>
+              <p class="text-muted small mb-0 lh-lg">Servicio inmediato las 24 horas del día para situaciones urgentes, con protocolos de respuesta rápida.</p>
+            </div>
+          </div>
+          <div class="col-md-4 col-sm-6 zoom-in delay-6">
+            <div class="p-5 bg-white rounded-xl shadow-sm h-100 glass-panel d-flex flex-column align-items-center service-card">
+              <div class="icon-wrapper-gradient mb-4">
+                <i class="fa-solid fa-scalpel-line-dashed fs-2" style="color: var(--m-blue); transition: color 0.4s ease;"></i>
+              </div>
+              <h4 class="mb-3 fw-bold" style="color: var(--m-blue-dark);">Cirugías Programadas</h4>
+              <p class="text-muted small mb-0 lh-lg">Procedimientos quirúrgicos electivos en quirófanos modernos y bajo los más altos estándares de seguridad.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+      <div class="container position-relative z-2">
+        <h2 class="text-white display-5 fw-bold mb-4">
+          ¿Dudas sobre cuál es el mejor plan para ti?
+        </h2>
+        <p class="fs-4 text-white-50 mb-5 max-w-700 mx-auto">
+          Nuestros asesores están listos para ayudarte a evaluar tus necesidades
+          y armar la cobertura perfecta para tu familia o empresa.
+        </p>
+        <a
+          href="https://wa.me/58000000000"
+          class="btn-glow bg-white text-dark"
+          style="box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2)"
+          ><i
+            class="fa-brands fa-whatsapp text-success me-2 fs-4 align-middle"
+          ></i>
+          Asesoría por WhatsApp</a
+        >
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="footer-animated-border"></div>
+      <div class="container">
+        <div class="row g-5">
+          <div class="col-lg-4 col-md-6">
+            <div class="footer-logo-box">
+              <img src="logo.jpeg" alt="Mediplus Logo" height="40" />
+            </div>
+            <p class="mb-4">
+              Somos líderes en medicina prepagada, dedicados a salvaguardar tu
+              patrimonio y la salud de tu familia mediante una red clínica de
+              excelencia y procesos ágiles.
+            </p>
+            <p class="mb-0 text-white">
+              <i class="fa-solid fa-shield-halved text-danger me-2"></i> RIF:
+              J-30300973-5
+            </p>
+          </div>
+          <div class="col-lg-2 col-md-6">
+            <h4>Navegación</h4>
+            <ul class="footer-links">
+              <li>
+                <a href="index.html"
+                  ><i class="fa-solid fa-angle-right me-2 text-danger"></i>
+                  Inicio</a
+                >
+              </li>
+              <li>
+                <a href="planes.html"
+                  ><i class="fa-solid fa-angle-right me-2 text-danger"></i>
+                  Planes de Salud</a
+                >
+              </li>
+              <li>
+                <a href="nosotros.html"
+                  ><i class="fa-solid fa-angle-right me-2 text-danger"></i>
+                  Conócenos</a
+                >
+              </li>
+              <li>
+                <a href="index.html#contacto"
+                  ><i class="fa-solid fa-angle-right me-2 text-danger"></i>
+                  Contacto</a
+                >
+              </li>
+            </ul>
+          </div>
+          <div class="col-lg-3 col-md-6">
+            <h4>Contáctanos</h4>
+            <ul class="footer-links">
+              <li class="d-flex align-items-center text-white mb-3">
+                <div
+                  class="bg-danger rounded-circle p-2 me-3 d-flex align-items-center justify-content-center"
+                  style="width: 35px; height: 35px"
+                >
+                  <i class="fa-solid fa-phone"></i>
+                </div>
+                0800-MEDIPLUS
+              </li>
+              <li class="d-flex align-items-center text-white mb-3">
+                <div
+                  class="bg-danger rounded-circle p-2 me-3 d-flex align-items-center justify-content-center"
+                  style="width: 35px; height: 35px"
+                >
+                  <i class="fa-solid fa-envelope"></i>
+                </div>
+                info@mediplus.com.ve
+              </li>
+              <li class="d-flex align-items-center text-white">
+                <div
+                  class="bg-danger rounded-circle p-2 me-3 d-flex align-items-center justify-content-center"
+                  style="width: 35px; height: 35px"
+                >
+                  <i class="fa-solid fa-location-dot"></i>
+                </div>
+                Sede Corporativa, Zulia.
+              </li>
+            </ul>
+          </div>
+          <div class="col-lg-3 col-md-6">
+            <h4>Síguenos</h4>
+            <p>
+              ÚÚÚÚnete a nuestra comunidad para recibir tips de salud y novedades.
+            </p>
+            <div class="social-icons">
+              <a href="#" class="social-icon fb"
+                ><i class="fa-brands fa-facebook-f"></i
+              ></a>
+              <a
+                href="https://www.instagram.com/mediplusve/?hl=es"
+                target="_blank"
+                class="social-icon ig"
+                ><i class="fa-brands fa-instagram"></i
+              ></a>
+              <a href="#" class="social-icon tw"
+                ><i class="fa-brands fa-twitter"></i
+              ></a>
+            </div>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p class="mb-0">
+            © 2026 Mediplus Medicina Prepagada. Diseñado para la Excelencia.
+            Todos los derechos reservados.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- WhatsApp Float -->
+    <a
+      href="https://wa.me/58000000000?text=Hola,%20quisiera%20más%20información%20sobre%20los%20planes%20de%20Mediplus."
+      class="whatsapp-float"
+      target="_blank"
+    >
+      <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- Scripts -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      $(document).ready(function () {
+        // Efecto de Navbar
+        $(window).scroll(function () {
+          if ($(this).scrollTop() > 50) {
+            $(".navbar-custom").addClass("scrolled");
+          } else {
+            $(".navbar-custom").removeClass("scrolled");
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
+

@@ -1,0 +1,1015 @@
+﻿<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Zonas de Atención | Mediplus</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Nunito:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <style>
+      :root {
+        /* Paleta de Colores Extraída del Logo */
+        --m-blue: #00438a;
+        --m-blue-dark: #031b33;
+        --m-red: #e3000f;
+        --m-red-hover: #b3000c;
+        --text-dark: #2d3748;
+        --text-gray: #718096;
+        --bg-gray: #f7fafc;
+      }
+
+      body {
+        font-family: "Nunito", sans-serif;
+        color: var(--text-dark);
+        background-color: #ffffff;
+        overflow-x: hidden;
+      }
+
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6 {
+        font-family: "Montserrat", sans-serif;
+        font-weight: 700;
+        color: var(--m-blue-dark);
+      }
+
+      /* --- Navbar Dinámica --- */
+      .navbar-custom {
+        padding: 15px 0;
+        transition: all 0.4s ease-in-out;
+        background-color: transparent;
+      }
+      .navbar-custom.scrolled {
+        background-color: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        padding: 10px 0;
+      }
+      .navbar-brand img {
+        height: 55px;
+        transition: all 0.3s ease;
+      }
+      .nav-link {
+        font-family: "Montserrat", sans-serif;
+        font-weight: 600;
+        font-size: 0.9rem;
+        margin: 0 10px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        position: relative;
+        transition: color 0.3s ease;
+      }
+      .navbar-custom .nav-link {
+        color: #ffffff !important;
+      }
+      .navbar-custom.scrolled .nav-link {
+        color: var(--text-dark) !important;
+      }
+      .navbar-custom .nav-link:hover,
+      .navbar-custom.scrolled .nav-link:hover {
+        color: var(--m-red) !important;
+      }
+      .nav-link::after {
+        content: "";
+        position: absolute;
+        width: 0;
+        height: 2px;
+        bottom: 0;
+        left: 50%;
+        background-color: var(--m-red);
+        transition: all 0.3s ease;
+        transform: translateX(-50%);
+      }
+      .nav-link:hover::after,
+      .nav-link.active-page::after {
+        width: 100%;
+      }
+      .navbar-custom.scrolled .nav-link.active-page {
+        color: var(--m-red) !important;
+      }
+
+      .btn-glow {
+        background: var(--m-red);
+        color: white;
+        font-family: "Montserrat", sans-serif;
+        font-weight: 700;
+        padding: 15px 35px;
+        border-radius: 50px;
+        border: none;
+        font-size: 1.1rem;
+        box-shadow: 0 10px 20px rgba(227, 0, 15, 0.3);
+        transition: all 0.3s ease;
+        text-decoration: none;
+        display: inline-block;
+      }
+      .btn-glow:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 15px 25px rgba(227, 0, 15, 0.4);
+        background: var(--m-red-hover);
+        color: white;
+      }
+
+      /* --- Page Header --- */
+      .page-header {
+        position: relative;
+        height: 50vh;
+        min-height: 400px;
+        display: flex;
+        align-items: center;
+        background: url("https://images.unsplash.com/photo-1505751172876-fa1923c5c528?q=80&w=2000")
+          center/cover no-repeat;
+        margin-bottom: 80px;
+      }
+      .page-header::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(
+          135deg,
+          rgba(3, 27, 51, 0.95) 0%,
+          rgba(0, 67, 138, 0.8) 100%
+        );
+      }
+      .page-header-content {
+        position: relative;
+        z-index: 2;
+        color: white;
+        text-align: center;
+        width: 100%;
+        margin-top: 50px;
+      }
+      .page-title {
+        color: white;
+        font-size: clamp(2.5rem, 4vw, 3.5rem);
+        font-weight: 800;
+        margin-bottom: 15px;
+      }
+      .breadcrumb-custom {
+        display: flex;
+        justify-content: center;
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        font-size: 0.95rem;
+        font-weight: 600;
+      }
+      .breadcrumb-custom li {
+        color: rgba(255, 255, 255, 0.7);
+      }
+      .breadcrumb-custom li a {
+        color: white;
+        text-decoration: none;
+        transition: color 0.3s;
+      }
+      .breadcrumb-custom li a:hover {
+        color: var(--m-red);
+      }
+      .breadcrumb-custom li::after {
+        content: "\f105";
+        font-family: "Font Awesome 6 Free";
+        font-weight: 900;
+        margin: 0 10px;
+        color: rgba(255, 255, 255, 0.5);
+      }
+      .breadcrumb-custom li:last-child::after {
+        content: "";
+      }
+
+      /* --- Planes de Salud (Pricing Cards) --- */
+      .pricing-section {
+        padding: 40px 0 100px;
+        background-color: var(--bg-gray);
+      }
+      .section-header {
+        text-align: center;
+        margin-bottom: 60px;
+      }
+      .section-header h2 {
+        font-size: 2.5rem;
+        position: relative;
+        display: inline-block;
+        padding-bottom: 15px;
+      }
+      .section-header h2::after {
+        content: "";
+        position: absolute;
+        width: 80px;
+        height: 4px;
+        background: var(--m-red);
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        border-radius: 2px;
+      }
+
+      .pricing-card {
+        background: white;
+        border-radius: 20px;
+        padding: 40px 30px;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.05);
+        transition: all 0.4s ease;
+        position: relative;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        border: 1px solid rgba(0, 0, 0, 0.03);
+      }
+      .pricing-card:hover {
+        transform: translateY(-15px);
+        box-shadow: 0 30px 60px rgba(0, 67, 138, 0.15);
+        border-color: rgba(0, 67, 138, 0.1);
+      }
+      .pricing-card.premium {
+        background: var(--m-blue-dark);
+        color: white;
+        transform: scale(1.05);
+        z-index: 2;
+        box-shadow: 0 20px 50px rgba(0, 67, 138, 0.2);
+      }
+      .pricing-card.premium:hover {
+        transform: scale(1.05) translateY(-10px);
+      }
+      .premium-badge {
+        position: absolute;
+        top: -15px;
+        right: 30px;
+        background: var(--m-red);
+        color: white;
+        padding: 8px 20px;
+        border-radius: 20px;
+        font-weight: 700;
+        font-size: 0.85rem;
+        box-shadow: 0 5px 15px rgba(227, 0, 15, 0.4);
+      }
+
+      .plan-icon {
+        width: 70px;
+        height: 70px;
+        background: rgba(0, 67, 138, 0.05);
+        color: var(--m-blue);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2rem;
+        margin-bottom: 25px;
+        transition: all 0.3s;
+      }
+      .pricing-card.premium .plan-icon {
+        background: rgba(255, 255, 255, 0.1);
+        color: white;
+      }
+      .pricing-card:hover .plan-icon {
+        transform: rotateY(180deg);
+      }
+
+      .plan-name {
+        font-size: 1.5rem;
+        margin-bottom: 10px;
+        color: var(--m-blue-dark);
+      }
+      .pricing-card.premium .plan-name {
+        color: white;
+      }
+
+      .plan-coverage {
+        font-family: "Montserrat", sans-serif;
+        font-size: 2.2rem;
+        font-weight: 800;
+        margin-bottom: 5px;
+        color: var(--m-blue);
+      }
+      .pricing-card.premium .plan-coverage {
+        color: white;
+      }
+      .coverage-label {
+        font-size: 0.9rem;
+        color: var(--text-gray);
+        margin-bottom: 30px;
+        display: block;
+      }
+      .pricing-card.premium .coverage-label {
+        color: rgba(255, 255, 255, 0.7);
+      }
+
+      .plan-features {
+        list-style: none;
+        padding: 0;
+        margin: 0 0 30px 0;
+        flex-grow: 1;
+      }
+      .plan-features li {
+        margin-bottom: 15px;
+        position: relative;
+        padding-left: 30px;
+        font-size: 0.95rem;
+      }
+      .pricing-card.premium .plan-features li {
+        color: rgba(255, 255, 255, 0.9);
+      }
+      .plan-features li::before {
+        content: "\f00c";
+        font-family: "Font Awesome 6 Free";
+        font-weight: 900;
+        position: absolute;
+        left: 0;
+        top: 2px;
+        color: var(--m-red);
+      }
+
+      .btn-plan {
+        width: 100%;
+        padding: 12px;
+        border-radius: 50px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        transition: all 0.3s;
+        text-align: center;
+        text-decoration: none;
+        font-family: "Montserrat", sans-serif;
+      }
+      .btn-outline-plan {
+        background: transparent;
+        border: 2px solid var(--m-blue);
+        color: var(--m-blue);
+      }
+      .btn-outline-plan:hover {
+        background: var(--m-blue);
+        color: white;
+        box-shadow: 0 10px 20px rgba(0, 67, 138, 0.2);
+      }
+      .btn-premium {
+        background: var(--m-red);
+        border: 2px solid var(--m-red);
+        color: white;
+        box-shadow: 0 10px 20px rgba(227, 0, 15, 0.3);
+      }
+      .btn-premium:hover {
+        background: white;
+        color: var(--m-red);
+        border-color: white;
+      }
+
+      /* --- CTA Banner --- */
+      .cta-section {
+        padding: 80px 0;
+        background: linear-gradient(
+          135deg,
+          var(--m-blue-dark) 0%,
+          var(--m-blue) 100%
+        );
+        color: white;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+      }
+      .cta-section::before {
+        content: "\f479";
+        font-family: "Font Awesome 6 Free";
+        font-weight: 900;
+        position: absolute;
+        font-size: 20rem;
+        color: rgba(255, 255, 255, 0.03);
+        top: -50px;
+        right: -50px;
+        transform: rotate(-15deg);
+      }
+
+      /* --- Footer --- */
+      .site-footer {
+        background-color: var(--m-blue-dark);
+        color: #a0aec0;
+        padding: 80px 0 30px;
+        position: relative;
+        overflow: hidden;
+      }
+      .footer-animated-border {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 4px;
+        background: linear-gradient(
+          90deg,
+          var(--m-blue),
+          var(--m-red),
+          var(--m-blue)
+        );
+        background-size: 200% 100%;
+        animation: gradientMove 3s linear infinite;
+      }
+      @keyframes gradientMove {
+        0% {
+          background-position: 100% 0;
+        }
+        100% {
+          background-position: -100% 0;
+        }
+      }
+      .footer-logo-box {
+        background: white;
+        padding: 10px 15px;
+        border-radius: 10px;
+        display: inline-block;
+        margin-bottom: 20px;
+      }
+      .site-footer h4 {
+        color: white;
+        font-family: "Montserrat", sans-serif;
+        font-size: 1.2rem;
+        margin-bottom: 25px;
+        position: relative;
+        padding-bottom: 10px;
+      }
+      .site-footer h4::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 40px;
+        height: 2px;
+        background-color: var(--m-red);
+      }
+      .footer-links {
+        list-style: none;
+        padding: 0;
+      }
+      .footer-links li {
+        margin-bottom: 12px;
+      }
+      .footer-links a {
+        color: #a0aec0;
+        text-decoration: none;
+        transition: all 0.3s;
+        display: inline-block;
+      }
+      .footer-links a:hover {
+        color: var(--m-red);
+        transform: translateX(5px);
+      }
+      .social-icons {
+        display: flex;
+        gap: 15px;
+        margin-top: 20px;
+      }
+      .social-icon {
+        width: 45px;
+        height: 45px;
+        background: rgba(255, 255, 255, 0.05);
+        color: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.2rem;
+        text-decoration: none;
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+      .social-icon:hover {
+        color: white;
+        transform: translateY(-8px) scale(1.1);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+      }
+      .social-icon.fb:hover {
+        background: #1877f2;
+        border-color: #1877f2;
+      }
+      .social-icon.ig:hover {
+        background: #e1306c;
+        border-color: #e1306c;
+      }
+      .social-icon.tw:hover {
+        background: #1da1f2;
+        border-color: #1da1f2;
+      }
+      .footer-bottom {
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        margin-top: 50px;
+        padding-top: 20px;
+        text-align: center;
+        font-size: 0.9rem;
+      }
+
+      /* --- Botón WhatsApp Flotante --- */
+      .whatsapp-float {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        width: 65px;
+        height: 65px;
+        background-color: #25d366;
+        color: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 38px;
+        box-shadow: 0 10px 20px rgba(37, 211, 102, 0.3);
+        z-index: 1000;
+        text-decoration: none;
+        animation: pulse-wa 2s infinite;
+        transition: all 0.3s ease;
+      }
+      .whatsapp-float:hover {
+        background-color: #128c7e;
+        color: white;
+        transform: scale(1.1) rotate(10deg);
+      }
+      @keyframes pulse-wa {
+        0% {
+          box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.5);
+        }
+        70% {
+          box-shadow: 0 0 0 20px rgba(37, 211, 102, 0);
+        }
+        100% {
+          box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+        }
+      }
+
+      /* Responsive adjustments */
+      @media (max-width: 991px) {
+        .pricing-card.premium {
+          transform: none;
+          margin-top: 20px;
+          margin-bottom: 20px;
+        }
+        .pricing-card.premium:hover {
+          transform: translateY(-10px);
+        }
+        .navbar-collapse {
+          background-color: rgba(255, 255, 255, 0.98);
+          padding: 20px;
+          border-radius: 15px;
+          margin-top: 15px;
+          box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        .navbar-custom .nav-link {
+          color: var(--text-dark) !important;
+          margin: 10px 0;
+        }
+        .site-footer {
+          text-align: center;
+        }
+        .site-footer h4::after {
+          left: 50%;
+          transform: translateX(-50%);
+        }
+        .social-icons {
+          justify-content: center;
+        }
+        .footer-links li.d-flex {
+          justify-content: center;
+        }
+      }
+          /* --- Zone Cards Premium Styles --- */
+      .zone-card {
+        transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        border: none;
+      }
+      .zone-card:hover {
+        transform: translateY(-15px);
+        box-shadow: 0 30px 60px rgba(0, 67, 138, 0.15) !important;
+      }
+      .zone-img-wrapper {
+        position: relative;
+        overflow: hidden;
+      }
+      .zone-img-wrapper img {
+        transition: transform 0.7s ease;
+      }
+      .zone-card:hover .zone-img-wrapper img {
+        transform: scale(1.15);
+      }
+      .zone-img-wrapper::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 50%;
+        background: linear-gradient(to top, rgba(0,0,0,0.4), transparent);
+        z-index: 1;
+      }
+      .badge-custom {
+        position: absolute;
+        top: 15px;
+        right: 15px;
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(5px);
+        padding: 6px 16px;
+        border-radius: 30px;
+        font-weight: 800;
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        z-index: 10;
+      }
+      .badge-primary { color: var(--m-blue); }
+      .badge-danger { color: var(--m-red); }
+      
+      .btn-map {
+        position: relative;
+        overflow: hidden;
+        z-index: 1;
+      }
+      .btn-map::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+        transition: all 0.5s ease;
+        z-index: -1;
+      }
+      .btn-map:hover::after {
+        left: 100%;
+      }
+          /* --- Enhanced Animations --- */
+      @keyframes float {
+        0% { transform: translateY(0px); }
+        50% { transform: translateY(-15px); }
+        100% { transform: translateY(0px); }
+      }
+      .floating-icon {
+        animation: float 4s ease-in-out infinite;
+      }
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(40px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .fade-in-up {
+        animation: fadeInUp 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        opacity: 0;
+      }
+      .delay-1 { animation-delay: 0.1s; }
+      .delay-2 { animation-delay: 0.3s; }
+      .delay-3 { animation-delay: 0.5s; }
+      .delay-4 { animation-delay: 0.7s; }
+
+      .page-header-zones {
+        position: relative;
+        height: 60vh;
+        min-height: 500px;
+        display: flex;
+        align-items: center;
+        background: url("https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?q=80&w=2000") center/cover no-repeat;
+        margin-bottom: 60px;
+        background-attachment: fixed;
+      }
+      .page-header-zones::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(135deg, rgba(3,27,51,0.92) 0%, rgba(0,67,138,0.85) 100%);
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg fixed-top navbar-custom" id="navbar">
+      <div class="container">
+        <a class="navbar-brand" href="index.html">
+          <img
+            src="logo.jpeg"
+            alt="Mediplus"
+            id="nav-logo"
+            style="border-radius: 5px; background: white; padding: 2px"
+          />
+        </a>
+
+        <button
+          class="navbar-toggler bg-white"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarContent"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarContent">
+          <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+            <li class="nav-item">              <a class="nav-link text-white" href="index.html">Inicio</a>            </li>
+            <li class="nav-item">              <a class="nav-link text-white" href="servicios.html">Servicios</a>            </li>
+            <li class="nav-item">              <a class="nav-link text-white" href="zonas.html">Zonas de Atención</a>            </li>
+            <li class="nav-item">
+              <a class="nav-link text-white" href="planes.html"
+                >Planes Médicos</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link text-white" href="nosotros.html"
+                >Sobre Nosotros</a
+              >
+            </li>
+          </ul>
+          <div class="d-flex flex-column flex-lg-row mt-3 mt-lg-0">
+            <a
+              href="index.html#contacto"
+              class="btn-glow ms-lg-3 text-center"
+              target="_blank"
+              style="padding: 10px 25px; font-size: 0.9rem"
+              >Cotiza Tu Plan
+            </a>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Header -->
+        <!-- Header Especial para Zonas -->
+    <header class="page-header-zones">
+      <div class="container page-header-content text-center" style="z-index: 2; position: relative;">
+        <div class="floating-icon mb-4">
+          <i class="fa-solid fa-map-location-dot" style="font-size: 5rem; color: var(--m-red); filter: drop-shadow(0 10px 15px rgba(227,0,15,0.4));"></i>
+        </div>
+        <h1 class="page-title" style="font-size: clamp(3rem, 5vw, 4.5rem); letter-spacing: -1px;">Zonas de Atención</h1>
+        <p class="fs-4 text-white-50 max-w-700 mx-auto mb-4">Una red de salud diseñada para estar siempre cerca de ti.</p>
+        <ul class="breadcrumb-custom">
+          <li><a href="index.html">Inicio</a></li>
+          <li>Zonas de Atención</li>
+        </ul>
+      </div>
+    </header>
+
+            <section class="zones-section py-5" id="zonas" style="background-color: var(--bg-gray); background-image: radial-gradient(rgba(0, 67, 138, 0.05) 2px, transparent 2px); background-size: 30px 30px;">
+      <div class="container my-5">
+        <div class="section-title text-center mb-5">
+          <h2 class="display-5 fw-bold mb-3" style="color: var(--m-blue-dark);">Red de Atención</h2>
+          <p class="text-muted fs-5 max-w-700 mx-auto">Nuestra infraestructura está estratégicamente distribuida para garantizarte acceso inmediato y atención de calidad, sin importar dónde te encuentres.</p>
+        </div>
+        
+        <div class="row justify-content-center g-4">
+          <!-- Zona Norte -->
+          <div class="col-lg-3 col-md-6 fade-in-up delay-1">
+            <div class="text-center bg-white shadow-sm h-100 hover-lift glass-panel rounded-xl d-flex flex-column zone-card border-top border-4 border-danger">
+              <div class="zone-img-wrapper" style="border-radius: 1rem 1rem 0 0;">
+                <span class="badge-custom badge-danger">Sede Principal</span>
+                <img src="clinic_placeholder.png" alt="Sede Norte" class="img-fluid" style="height: 180px; object-fit: cover; width: 100%;">
+              </div>
+              <div class="p-4 d-flex flex-column flex-grow-1 bg-white" style="border-radius: 0 0 1rem 1rem; position: relative; z-index: 5;">
+                <div class="icon-wrapper-gradient mx-auto mb-3" style="margin-top: -50px; border: 5px solid white; width: 70px; height: 70px;">
+                  <i class="fa-solid fa-building-user fs-3 text-danger" style="transition: transform 0.3s ease;"></i>
+                </div>
+                <h4 class="fw-bold text-gradient mb-3">Zona Norte</h4>
+                <p class="text-muted small mb-4 lh-lg flex-grow-1">Sede Principal y Centro de Especialidades Médicas de Alta Tecnología. Quirófanos modernos y hospitalización.</p>
+                <a href="https://maps.google.com/?q=Clinica+Norte+Maracaibo" target="_blank" class="btn btn-danger btn-map rounded-pill fw-bold w-100 mt-auto shadow-sm">
+                  <i class="fa-solid fa-map-location-dot me-2"></i>Ver en Mapa
+                </a>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Zona Centro -->
+          <div class="col-lg-3 col-md-6 fade-in-up delay-2">
+            <div class="text-center bg-white shadow-sm h-100 hover-lift glass-panel rounded-xl d-flex flex-column zone-card border-top border-4 border-primary">
+              <div class="zone-img-wrapper" style="border-radius: 1rem 1rem 0 0;">
+                <span class="badge-custom badge-primary">Clínica Aliada</span>
+                <img src="clinic_placeholder.png" alt="Sede Centro" class="img-fluid" style="height: 180px; object-fit: cover; width: 100%;">
+              </div>
+              <div class="p-4 d-flex flex-column flex-grow-1 bg-white" style="border-radius: 0 0 1rem 1rem; position: relative; z-index: 5;">
+                <div class="icon-wrapper-gradient mx-auto mb-3" style="margin-top: -50px; border: 5px solid white; width: 70px; height: 70px;">
+                  <i class="fa-solid fa-user-doctor fs-3 text-primary" style="transition: transform 0.3s ease;"></i>
+                </div>
+                <h4 class="fw-bold text-gradient mb-3">Zona Centro</h4>
+                <p class="text-muted small mb-4 lh-lg flex-grow-1">Clínica aliada especializada en atención general, consultas pediátricas de rutina y triaje de emergencias menores.</p>
+                <a href="https://maps.google.com/?q=Clinica+Centro+Maracaibo" target="_blank" class="btn btn-outline-primary btn-map rounded-pill fw-bold w-100 mt-auto">
+                  <i class="fa-solid fa-map-location-dot me-2"></i>Ver en Mapa
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Zona Este -->
+          <div class="col-lg-3 col-md-6 fade-in-up delay-3">
+            <div class="text-center bg-white shadow-sm h-100 hover-lift glass-panel rounded-xl d-flex flex-column zone-card border-top border-4 border-danger">
+              <div class="zone-img-wrapper" style="border-radius: 1rem 1rem 0 0;">
+                <span class="badge-custom badge-danger">Diagnóstico</span>
+                <img src="clinic_placeholder.png" alt="Sede Este" class="img-fluid" style="height: 180px; object-fit: cover; width: 100%;">
+              </div>
+              <div class="p-4 d-flex flex-column flex-grow-1 bg-white" style="border-radius: 0 0 1rem 1rem; position: relative; z-index: 5;">
+                <div class="icon-wrapper-gradient mx-auto mb-3" style="margin-top: -50px; border: 5px solid white; width: 70px; height: 70px;">
+                  <i class="fa-solid fa-microscope fs-3 text-danger" style="transition: transform 0.3s ease;"></i>
+                </div>
+                <h4 class="fw-bold text-gradient mb-3">Zona Este</h4>
+                <p class="text-muted small mb-4 lh-lg flex-grow-1">Centro Integral de Diagnóstico Avanzado. Equipos de última generación para ecografía e imagenología especializada.</p>
+                <a href="https://maps.google.com/?q=Clinica+Este+Maracaibo" target="_blank" class="btn btn-outline-danger btn-map rounded-pill fw-bold w-100 mt-auto">
+                  <i class="fa-solid fa-map-location-dot me-2"></i>Ver en Mapa
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Zona Sur -->
+          <div class="col-lg-3 col-md-6 fade-in-up delay-4">
+            <div class="text-center bg-white shadow-sm h-100 hover-lift glass-panel rounded-xl d-flex flex-column zone-card border-top border-4 border-primary">
+              <div class="zone-img-wrapper" style="border-radius: 1rem 1rem 0 0;">
+                <span class="badge-custom badge-primary">Atención Primaria</span>
+                <img src="clinic_placeholder.png" alt="Sede Sur" class="img-fluid" style="height: 180px; object-fit: cover; width: 100%;">
+              </div>
+              <div class="p-4 d-flex flex-column flex-grow-1 bg-white" style="border-radius: 0 0 1rem 1rem; position: relative; z-index: 5;">
+                <div class="icon-wrapper-gradient mx-auto mb-3" style="margin-top: -50px; border: 5px solid white; width: 70px; height: 70px;">
+                  <i class="fa-solid fa-truck-medical fs-3 text-primary" style="transition: transform 0.3s ease;"></i>
+                </div>
+                <h4 class="fw-bold text-gradient mb-3">Zona Sur</h4>
+                <p class="text-muted small mb-4 lh-lg flex-grow-1">Unidad de Atención Primaria, Centro de Vacunación Integral y Laboratorio Clínico Express 24/7.</p>
+                <a href="https://maps.google.com/?q=Clinica+Sur+Maracaibo" target="_blank" class="btn btn-outline-primary btn-map rounded-pill fw-bold w-100 mt-auto">
+                  <i class="fa-solid fa-map-location-dot me-2"></i>Ver en Mapa
+                </a>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+      <div class="container position-relative z-2">
+        <h2 class="text-white display-5 fw-bold mb-4">
+          ¿Dudas sobre cuál es el mejor plan para ti?
+        </h2>
+        <p class="fs-4 text-white-50 mb-5 max-w-700 mx-auto">
+          Nuestros asesores están listos para ayudarte a evaluar tus necesidades
+          y armar la cobertura perfecta para tu familia o empresa.
+        </p>
+        <a
+          href="https://wa.me/58000000000"
+          class="btn-glow bg-white text-dark"
+          style="box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2)"
+          ><i
+            class="fa-brands fa-whatsapp text-success me-2 fs-4 align-middle"
+          ></i>
+          Asesoría por WhatsApp</a
+        >
+      </div>
+    </section>
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="footer-animated-border"></div>
+      <div class="container">
+        <div class="row g-5">
+          <div class="col-lg-4 col-md-6">
+            <div class="footer-logo-box">
+              <img src="logo.jpeg" alt="Mediplus Logo" height="40" />
+            </div>
+            <p class="mb-4">
+              Somos líderes en medicina prepagada, dedicados a salvaguardar tu
+              patrimonio y la salud de tu familia mediante una red clínica de
+              excelencia y procesos ágiles.
+            </p>
+            <p class="mb-0 text-white">
+              <i class="fa-solid fa-shield-halved text-danger me-2"></i> RIF:
+              J-30300973-5
+            </p>
+          </div>
+          <div class="col-lg-2 col-md-6">
+            <h4>Navegación</h4>
+            <ul class="footer-links">
+              <li>
+                <a href="index.html"
+                  ><i class="fa-solid fa-angle-right me-2 text-danger"></i>
+                  Inicio</a
+                >
+              </li>
+              <li>
+                <a href="planes.html"
+                  ><i class="fa-solid fa-angle-right me-2 text-danger"></i>
+                  Planes de Salud</a
+                >
+              </li>
+              <li>
+                <a href="nosotros.html"
+                  ><i class="fa-solid fa-angle-right me-2 text-danger"></i>
+                  Conócenos</a
+                >
+              </li>
+              <li>
+                <a href="index.html#contacto"
+                  ><i class="fa-solid fa-angle-right me-2 text-danger"></i>
+                  Contacto</a
+                >
+              </li>
+            </ul>
+          </div>
+          <div class="col-lg-3 col-md-6 fade-in-up delay-5">
+            <h4>Contáctanos</h4>
+            <ul class="footer-links">
+              <li class="d-flex align-items-center text-white mb-3">
+                <div
+                  class="bg-danger rounded-circle p-2 me-3 d-flex align-items-center justify-content-center"
+                  style="width: 35px; height: 35px"
+                >
+                  <i class="fa-solid fa-phone"></i>
+                </div>
+                0800-MEDIPLUS
+              </li>
+              <li class="d-flex align-items-center text-white mb-3">
+                <div
+                  class="bg-danger rounded-circle p-2 me-3 d-flex align-items-center justify-content-center"
+                  style="width: 35px; height: 35px"
+                >
+                  <i class="fa-solid fa-envelope"></i>
+                </div>
+                info@mediplus.com.ve
+              </li>
+              <li class="d-flex align-items-center text-white">
+                <div
+                  class="bg-danger rounded-circle p-2 me-3 d-flex align-items-center justify-content-center"
+                  style="width: 35px; height: 35px"
+                >
+                  <i class="fa-solid fa-location-dot"></i>
+                </div>
+                Sede Corporativa, Zulia.
+              </li>
+            </ul>
+          </div>
+          <div class="col-lg-3 col-md-6 fade-in-up delay-6">
+            <h4>Síguenos</h4>
+            <p>
+              ÚÚÚÚnete a nuestra comunidad para recibir tips de salud y novedades.
+            </p>
+            <div class="social-icons">
+              <a href="#" class="social-icon fb"
+                ><i class="fa-brands fa-facebook-f"></i
+              ></a>
+              <a
+                href="https://www.instagram.com/mediplusve/?hl=es"
+                target="_blank"
+                class="social-icon ig"
+                ><i class="fa-brands fa-instagram"></i
+              ></a>
+              <a href="#" class="social-icon tw"
+                ><i class="fa-brands fa-twitter"></i
+              ></a>
+            </div>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p class="mb-0">
+            © 2026 Mediplus Medicina Prepagada. Diseñado para la Excelencia.
+            Todos los derechos reservados.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- WhatsApp Float -->
+    <a
+      href="https://wa.me/58000000000?text=Hola,%20quisiera%20más%20información%20sobre%20los%20planes%20de%20Mediplus."
+      class="whatsapp-float"
+      target="_blank"
+    >
+      <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- Scripts -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      $(document).ready(function () {
+        // Efecto de Navbar
+        $(window).scroll(function () {
+          if ($(this).scrollTop() > 50) {
+            $(".navbar-custom").addClass("scrolled");
+          } else {
+            $(".navbar-custom").removeClass("scrolled");
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
