@@ -1,6 +1,7 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="es">
   <head>
+    <link rel="icon" type="image/x-icon" href="favicon.ico" />
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Mediplus | Excelencia en Salud</title>
@@ -819,6 +820,43 @@
           min-height: 300px;
         }
       }
+          /* --- Why Us Premium Enhancements --- */
+      .why-us-image-wrapper {
+        position: relative;
+        border-radius: 2rem;
+        overflow: hidden;
+        box-shadow: 0 30px 60px rgba(0, 67, 138, 0.15);
+        border: 8px solid white;
+        transition: transform 0.5s ease, box-shadow 0.5s ease;
+      }
+      .why-us-image-wrapper:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 40px 80px rgba(0, 67, 138, 0.25);
+      }
+      .why-us-img {
+        transition: transform 0.7s ease;
+        object-fit: cover;
+        width: 100%;
+        height: auto;
+      }
+      .why-us-image-wrapper:hover .why-us-img {
+        transform: scale(1.08);
+      }
+      .experience-badge {
+        position: absolute;
+        bottom: -20px;
+        right: -20px;
+        background: linear-gradient(135deg, var(--m-red), #ff4d4d);
+        padding: 30px 40px;
+        border-radius: 2rem;
+        border: 8px solid white;
+        box-shadow: 0 15px 30px rgba(227, 0, 15, 0.3);
+        transition: transform 0.4s ease;
+        z-index: 5;
+      }
+      .why-us-image-wrapper:hover .experience-badge {
+        transform: scale(1.05) translate(-10px, -10px);
+      }
     </style>
   </head>
   <body>
@@ -1060,7 +1098,7 @@
           <div class="col-lg-6 mb-5 mb-lg-0">
             <div class="why-us-image-wrapper">
               <img
-                src="professional_clinic.png"
+                src="why_us_new.png"
                 alt="Clínica Moderna y Profesional"
                 class="img-fluid why-us-img"
               />
