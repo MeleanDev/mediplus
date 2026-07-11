@@ -586,7 +586,7 @@
           justify-content: center;
         }
       }
-          /* --- Zone Cards Premium Styles --- */
+      /* --- Zone Cards Premium Styles --- */
       .zone-card {
         transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
         border: none;
@@ -606,13 +606,13 @@
         transform: scale(1.15);
       }
       .zone-img-wrapper::after {
-        content: '';
+        content: "";
         position: absolute;
         bottom: 0;
         left: 0;
         right: 0;
         height: 50%;
-        background: linear-gradient(to top, rgba(0,0,0,0.4), transparent);
+        background: linear-gradient(to top, rgba(0, 0, 0, 0.4), transparent);
         z-index: 1;
       }
       .badge-custom {
@@ -627,36 +627,51 @@
         font-size: 0.75rem;
         text-transform: uppercase;
         letter-spacing: 1px;
-        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
         z-index: 10;
       }
-      .badge-primary { color: var(--m-blue); }
-      .badge-danger { color: var(--m-red); }
-      
+      .badge-primary {
+        color: var(--m-blue);
+      }
+      .badge-danger {
+        color: var(--m-red);
+      }
+
       .btn-map {
         position: relative;
         overflow: hidden;
         z-index: 1;
       }
       .btn-map::after {
-        content: '';
+        content: "";
         position: absolute;
         top: 0;
         left: -100%;
         width: 100%;
         height: 100%;
-        background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(255, 255, 255, 0.3),
+          transparent
+        );
         transition: all 0.5s ease;
         z-index: -1;
       }
       .btn-map:hover::after {
         left: 100%;
       }
-          /* --- Enhanced Animations --- */
+      /* --- Enhanced Animations --- */
       @keyframes float {
-        0% { transform: translateY(0px); }
-        50% { transform: translateY(-15px); }
-        100% { transform: translateY(0px); }
+        0% {
+          transform: translateY(0px);
+        }
+        50% {
+          transform: translateY(-15px);
+        }
+        100% {
+          transform: translateY(0px);
+        }
       }
       .floating-icon {
         animation: float 4s ease-in-out infinite;
@@ -672,13 +687,22 @@
         }
       }
       .fade-in-up {
-        animation: fadeInUp 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        animation: fadeInUp 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275)
+          forwards;
         opacity: 0;
       }
-      .delay-1 { animation-delay: 0.1s; }
-      .delay-2 { animation-delay: 0.3s; }
-      .delay-3 { animation-delay: 0.5s; }
-      .delay-4 { animation-delay: 0.7s; }
+      .delay-1 {
+        animation-delay: 0.1s;
+      }
+      .delay-2 {
+        animation-delay: 0.3s;
+      }
+      .delay-3 {
+        animation-delay: 0.5s;
+      }
+      .delay-4 {
+        animation-delay: 0.7s;
+      }
 
       .page-header-zones {
         position: relative;
@@ -686,7 +710,8 @@
         min-height: 500px;
         display: flex;
         align-items: center;
-        background: url("https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?q=80&w=2000") center/cover no-repeat;
+        background: url("https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?q=80&w=2000")
+          center/cover no-repeat;
         margin-bottom: 60px;
         background-attachment: fixed;
       }
@@ -694,7 +719,11 @@
         content: "";
         position: absolute;
         inset: 0;
-        background: linear-gradient(135deg, rgba(3,27,51,0.92) 0%, rgba(0,67,138,0.85) 100%);
+        background: linear-gradient(
+          135deg,
+          rgba(3, 27, 51, 0.92) 0%,
+          rgba(0, 67, 138, 0.85) 100%
+        );
       }
     </style>
   </head>
@@ -722,9 +751,17 @@
 
         <div class="collapse navbar-collapse" id="navbarContent">
           <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
-            <li class="nav-item">              <a class="nav-link text-white" href="index.html">Inicio</a>            </li>
-            <li class="nav-item">              <a class="nav-link text-white" href="servicios.html">Servicios</a>            </li>
-            <li class="nav-item">              <a class="nav-link text-white" href="zonas.html">Zonas de Atención</a>            </li>
+            <li class="nav-item">
+              <a class="nav-link text-white" href="index.html">Inicio</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link text-white" href="servicios.html">Servicios</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link text-white" href="zonas.html"
+                >Zonas de Atención</a
+              >
+            </li>
             <li class="nav-item">
               <a class="nav-link text-white" href="planes.html"
                 >Planes Médicos</a
@@ -750,14 +787,31 @@
     </nav>
 
     <!-- Header -->
-        <!-- Header Especial para Zonas -->
+    <!-- Header Especial para Zonas -->
     <header class="page-header-zones">
-      <div class="container page-header-content text-center" style="z-index: 2; position: relative;">
+      <div
+        class="container page-header-content text-center"
+        style="z-index: 2; position: relative"
+      >
         <div class="floating-icon mb-4">
-          <i class="fa-solid fa-map-location-dot" style="font-size: 5rem; color: var(--m-red); filter: drop-shadow(0 10px 15px rgba(227,0,15,0.4));"></i>
+          <i
+            class="fa-solid fa-map-location-dot"
+            style="
+              font-size: 5rem;
+              color: var(--m-red);
+              filter: drop-shadow(0 10px 15px rgba(227, 0, 15, 0.4));
+            "
+          ></i>
         </div>
-        <h1 class="page-title" style="font-size: clamp(3rem, 5vw, 4.5rem); letter-spacing: -1px;">Zonas de Atención</h1>
-        <p class="fs-4 text-white-50 max-w-700 mx-auto mb-4">Una red de salud diseñada para estar siempre cerca de ti.</p>
+        <h1
+          class="page-title"
+          style="font-size: clamp(3rem, 5vw, 4.5rem); letter-spacing: -1px"
+        >
+          Zonas de Atención
+        </h1>
+        <p class="fs-4 text-white-50 max-w-700 mx-auto mb-4">
+          Una red de salud diseñada para estar siempre cerca de ti.
+        </p>
         <ul class="breadcrumb-custom">
           <li><a href="index.html">Inicio</a></li>
           <li>Zonas de Atención</li>
@@ -765,68 +819,80 @@
       </div>
     </header>
 
-            <section class="zones-section py-5" id="zonas" style="background-color: var(--bg-gray); background-image: radial-gradient(rgba(0, 67, 138, 0.05) 2px, transparent 2px); background-size: 30px 30px;">
+    <section
+      class="zones-section py-5"
+      id="zonas"
+      style="
+        background-color: var(--bg-gray);
+        background-image: radial-gradient(
+          rgba(0, 67, 138, 0.05) 2px,
+          transparent 2px
+        );
+        background-size: 30px 30px;
+      "
+    >
       <div class="container my-5">
         <div class="section-title text-center mb-5">
-          <h2 class="display-5 fw-bold mb-3" style="color: var(--m-blue-dark);">Red de Atención</h2>
-          <p class="text-muted fs-5 max-w-700 mx-auto">Nuestra infraestructura está estratégicamente distribuida para garantizarte acceso inmediato y atención de calidad, sin importar dónde te encuentres.</p>
+          <h2 class="display-5 fw-bold mb-3" style="color: var(--m-blue-dark)">
+            Red de Atención
+          </h2>
+          <p class="text-muted fs-5 max-w-700 mx-auto">
+            Nuestra infraestructura está estratégicamente distribuida para
+            garantizarte acceso inmediato y atención de calidad, sin importar
+            dónde te encuentres.
+          </p>
         </div>
-        
-        <div class="row justify-content-center g-4">
-          <!-- Zona Norte -->
-          <div class="col-lg-3 col-md-6 fade-in-up delay-1">
-            <div class="text-center bg-white shadow-sm h-100 hover-lift glass-panel rounded-xl d-flex flex-column zone-card border-top border-4 border-danger">
-              <div class="zone-img-wrapper" style="border-radius: 1rem 1rem 0 0;">
-                <span class="badge-custom badge-danger">Sede Principal</span>
-                <img src="clinic_placeholder.png" alt="Sede Norte" class="img-fluid" style="height: 180px; object-fit: cover; width: 100%;">
-              </div>
-              <div class="p-4 d-flex flex-column flex-grow-1 bg-white" style="border-radius: 0 0 1rem 1rem; position: relative; z-index: 5;">
-                <div class="icon-wrapper-gradient mx-auto mb-3" style="margin-top: -50px; border: 5px solid white; width: 70px; height: 70px;">
-                  <i class="fa-solid fa-building-user fs-3 text-danger" style="transition: transform 0.3s ease;"></i>
-                </div>
-                <h4 class="fw-bold text-gradient mb-3">Zona Norte</h4>
-                <p class="text-muted small mb-4 lh-lg flex-grow-1">Sede Principal y Centro de Especialidades Médicas de Alta Tecnología. Quirófanos modernos y hospitalización.</p>
-                <a href="https://maps.google.com/?q=Clinica+Norte+Maracaibo" target="_blank" class="btn btn-danger btn-map rounded-pill fw-bold w-100 mt-auto shadow-sm">
-                  <i class="fa-solid fa-map-location-dot me-2"></i>Ver en Mapa
-                </a>
-              </div>
-            </div>
-          </div>
-          
-          <!-- Zona Centro -->
-          <div class="col-lg-3 col-md-6 fade-in-up delay-2">
-            <div class="text-center bg-white shadow-sm h-100 hover-lift glass-panel rounded-xl d-flex flex-column zone-card border-top border-4 border-primary">
-              <div class="zone-img-wrapper" style="border-radius: 1rem 1rem 0 0;">
-                <span class="badge-custom badge-primary">Clínica Aliada</span>
-                <img src="clinic_placeholder.png" alt="Sede Centro" class="img-fluid" style="height: 180px; object-fit: cover; width: 100%;">
-              </div>
-              <div class="p-4 d-flex flex-column flex-grow-1 bg-white" style="border-radius: 0 0 1rem 1rem; position: relative; z-index: 5;">
-                <div class="icon-wrapper-gradient mx-auto mb-3" style="margin-top: -50px; border: 5px solid white; width: 70px; height: 70px;">
-                  <i class="fa-solid fa-user-doctor fs-3 text-primary" style="transition: transform 0.3s ease;"></i>
-                </div>
-                <h4 class="fw-bold text-gradient mb-3">Zona Centro</h4>
-                <p class="text-muted small mb-4 lh-lg flex-grow-1">Clínica aliada especializada en atención general, consultas pediátricas de rutina y triaje de emergencias menores.</p>
-                <a href="https://maps.google.com/?q=Clinica+Centro+Maracaibo" target="_blank" class="btn btn-outline-primary btn-map rounded-pill fw-bold w-100 mt-auto">
-                  <i class="fa-solid fa-map-location-dot me-2"></i>Ver en Mapa
-                </a>
-              </div>
-            </div>
-          </div>
 
-          <!-- Zona Este -->
-          <div class="col-lg-3 col-md-6 fade-in-up delay-3">
-            <div class="text-center bg-white shadow-sm h-100 hover-lift glass-panel rounded-xl d-flex flex-column zone-card border-top border-4 border-danger">
-              <div class="zone-img-wrapper" style="border-radius: 1rem 1rem 0 0;">
-                <span class="badge-custom badge-danger">Diagnóstico</span>
-                <img src="clinic_placeholder.png" alt="Sede Este" class="img-fluid" style="height: 180px; object-fit: cover; width: 100%;">
+        <div class="row justify-content-center g-4">
+          <!-- Sede Principal -->
+          <div class="col-lg-4 col-md-6 fade-in-up delay-1">
+            <div
+              class="text-center bg-white shadow-sm h-100 hover-lift glass-panel rounded-xl d-flex flex-column zone-card border-top border-4 border-danger"
+            >
+              <div
+                class="zone-img-wrapper"
+                style="border-radius: 1rem 1rem 0 0"
+              >
+                <span class="badge-custom badge-danger">Sede Principal</span>
+                <img
+                  src="clinic_placeholder.png"
+                  alt="Sede Principal"
+                  class="img-fluid"
+                  style="height: 180px; object-fit: cover; width: 100%"
+                />
               </div>
-              <div class="p-4 d-flex flex-column flex-grow-1 bg-white" style="border-radius: 0 0 1rem 1rem; position: relative; z-index: 5;">
-                <div class="icon-wrapper-gradient mx-auto mb-3" style="margin-top: -50px; border: 5px solid white; width: 70px; height: 70px;">
-                  <i class="fa-solid fa-microscope fs-3 text-danger" style="transition: transform 0.3s ease;"></i>
+              <div
+                class="p-4 d-flex flex-column flex-grow-1 bg-white"
+                style="
+                  border-radius: 0 0 1rem 1rem;
+                  position: relative;
+                  z-index: 5;
+                "
+              >
+                <div
+                  class="icon-wrapper-gradient mx-auto mb-3"
+                  style="
+                    margin-top: -50px;
+                    border: 5px solid white;
+                    width: 70px;
+                    height: 70px;
+                  "
+                >
+                  <i
+                    class="fa-solid fa-building-user fs-3 text-danger"
+                    style="transition: transform 0.3s ease"
+                  ></i>
                 </div>
-                <h4 class="fw-bold text-gradient mb-3">Zona Este</h4>
-                <p class="text-muted small mb-4 lh-lg flex-grow-1">Centro Integral de Diagnóstico Avanzado. Equipos de última generación para ecografía e imagenología especializada.</p>
-                <a href="https://maps.google.com/?q=Clinica+Este+Maracaibo" target="_blank" class="btn btn-outline-danger btn-map rounded-pill fw-bold w-100 mt-auto">
+                <h4 class="fw-bold text-gradient mb-3">Sede Principal</h4>
+                <p class="text-muted small mb-4 lh-lg flex-grow-1">
+                  Urb. los Olivos calle 79 Nro.62A-176 Av. la limpia al lado del
+                  Centro Clínico los olivos.
+                </p>
+                <a
+                  href="https://maps.google.com/?q=Urb.+los+Olivos+calle+79+Nro.62A-176+Av.+la+limpia"
+                  target="_blank"
+                  class="btn btn-danger btn-map rounded-pill fw-bold w-100 mt-auto shadow-sm"
+                >
                   <i class="fa-solid fa-map-location-dot me-2"></i>Ver en Mapa
                 </a>
               </div>
@@ -834,25 +900,113 @@
           </div>
 
           <!-- Zona Sur -->
-          <div class="col-lg-3 col-md-6 fade-in-up delay-4">
-            <div class="text-center bg-white shadow-sm h-100 hover-lift glass-panel rounded-xl d-flex flex-column zone-card border-top border-4 border-primary">
-              <div class="zone-img-wrapper" style="border-radius: 1rem 1rem 0 0;">
-                <span class="badge-custom badge-primary">Atención Primaria</span>
-                <img src="clinic_placeholder.png" alt="Sede Sur" class="img-fluid" style="height: 180px; object-fit: cover; width: 100%;">
+          <div class="col-lg-4 col-md-6 fade-in-up delay-2">
+            <div
+              class="text-center bg-white shadow-sm h-100 hover-lift glass-panel rounded-xl d-flex flex-column zone-card border-top border-4 border-primary"
+            >
+              <div
+                class="zone-img-wrapper"
+                style="border-radius: 1rem 1rem 0 0"
+              >
+                <span class="badge-custom badge-primary">Zona Sur</span>
+                <img
+                  src="clinic_placeholder.png"
+                  alt="Zona Sur"
+                  class="img-fluid"
+                  style="height: 180px; object-fit: cover; width: 100%"
+                />
               </div>
-              <div class="p-4 d-flex flex-column flex-grow-1 bg-white" style="border-radius: 0 0 1rem 1rem; position: relative; z-index: 5;">
-                <div class="icon-wrapper-gradient mx-auto mb-3" style="margin-top: -50px; border: 5px solid white; width: 70px; height: 70px;">
-                  <i class="fa-solid fa-truck-medical fs-3 text-primary" style="transition: transform 0.3s ease;"></i>
+              <div
+                class="p-4 d-flex flex-column flex-grow-1 bg-white"
+                style="
+                  border-radius: 0 0 1rem 1rem;
+                  position: relative;
+                  z-index: 5;
+                "
+              >
+                <div
+                  class="icon-wrapper-gradient mx-auto mb-3"
+                  style="
+                    margin-top: -50px;
+                    border: 5px solid white;
+                    width: 70px;
+                    height: 70px;
+                  "
+                >
+                  <i
+                    class="fa-solid fa-truck-medical fs-3 text-primary"
+                    style="transition: transform 0.3s ease"
+                  ></i>
                 </div>
                 <h4 class="fw-bold text-gradient mb-3">Zona Sur</h4>
-                <p class="text-muted small mb-4 lh-lg flex-grow-1">Unidad de Atención Primaria, Centro de Vacunación Integral y Laboratorio Clínico Express 24/7.</p>
-                <a href="https://maps.google.com/?q=Clinica+Sur+Maracaibo" target="_blank" class="btn btn-outline-primary btn-map rounded-pill fw-bold w-100 mt-auto">
+                <p class="text-muted small mb-4 lh-lg flex-grow-1">
+                  Sucursal Palacio de Eventos Circunvalación 2.
+                </p>
+                <a
+                  href="https://maps.google.com/?q=Sucursal+Palacio+de+Eventos+Circunvalacion+2"
+                  target="_blank"
+                  class="btn btn-outline-primary btn-map rounded-pill fw-bold w-100 mt-auto"
+                >
                   <i class="fa-solid fa-map-location-dot me-2"></i>Ver en Mapa
                 </a>
               </div>
             </div>
           </div>
 
+          <!-- Zona Occidental -->
+          <!-- <div class="col-lg-4 col-md-6 fade-in-up delay-3">
+            <div
+              class="text-center bg-white shadow-sm h-100 hover-lift glass-panel rounded-xl d-flex flex-column zone-card border-top border-4 border-danger"
+            >
+              <div
+                class="zone-img-wrapper"
+                style="border-radius: 1rem 1rem 0 0"
+              >
+                <span class="badge-custom badge-danger">Zona Occidental</span>
+                <img
+                  src="clinic_placeholder.png"
+                  alt="Zona Occidental"
+                  class="img-fluid"
+                  style="height: 180px; object-fit: cover; width: 100%"
+                />
+              </div>
+              <div
+                class="p-4 d-flex flex-column flex-grow-1 bg-white"
+                style="
+                  border-radius: 0 0 1rem 1rem;
+                  position: relative;
+                  z-index: 5;
+                "
+              >
+                <div
+                  class="icon-wrapper-gradient mx-auto mb-3"
+                  style="
+                    margin-top: -50px;
+                    border: 5px solid white;
+                    width: 70px;
+                    height: 70px;
+                  "
+                >
+                  <i
+                    class="fa-solid fa-user-doctor fs-3 text-danger"
+                    style="transition: transform 0.3s ease"
+                  ></i>
+                </div>
+                <h4 class="fw-bold text-gradient mb-3">Zona Occidental</h4>
+                <p class="text-muted small mb-4 lh-lg flex-grow-1">
+                  Sede Villa del Rosario calle occidente entre Falcón y
+                  Concepción.
+                </p>
+                <a
+                  href="https://maps.google.com/?q=Sede+Villa+del+Rosario+calle+occidente+entre+Falcon+y+Concepcion"
+                  target="_blank"
+                  class="btn btn-outline-danger btn-map rounded-pill fw-bold w-100 mt-auto"
+                >
+                  <i class="fa-solid fa-map-location-dot me-2"></i>Ver en Mapa
+                </a>
+              </div>
+            </div>
+          </div> -->
         </div>
       </div>
     </section>
@@ -961,7 +1115,7 @@
           <div class="col-lg-3 col-md-6 fade-in-up delay-6">
             <h4>Síguenos</h4>
             <p>
-              ÚÚÚÚnete a nuestra comunidad para recibir tips de salud y novedades.
+              Únete a nuestra comunidad para recibir tips de salud y novedades.
             </p>
             <div class="social-icons">
               <a href="#" class="social-icon fb"
